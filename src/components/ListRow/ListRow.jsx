@@ -4,7 +4,6 @@ import { Link } from "react-router-dom";
 import DeleteIco from "../../assets/icons/delete_outline-24px.svg";
 import EditIco from "../../assets/icons/edit-24px.svg";
 import "./ListRow.scss";
-import { act } from "react";
 
 const ListRow = ({
    id,

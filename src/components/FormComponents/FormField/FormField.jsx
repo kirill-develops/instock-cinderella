@@ -9,11 +9,17 @@ const FormField = ({
    onChange,
    isValid,
    errorMessage,
-   rest = {},
+   ...rest
 }) => (
    <div className="form-field">
-      <label className="form-field__input-label">{label}</label>
+      <label
+         className="form-field__input-label"
+         htmlFor={name}
+      >
+         {label}
+      </label>
       <input
+         id={name}
          type={type}
          name={name}
          autoComplete="off"

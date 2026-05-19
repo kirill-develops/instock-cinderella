@@ -147,7 +147,7 @@ const InventoryForm = ({
                      onChange={onChange}
                      isValid={e.quantity}
                      errorMessage="This field is required"
-                     inputProps={{ min: 0 }}
+                     min={0}
                   />
                )}
 

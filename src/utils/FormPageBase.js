@@ -27,7 +27,11 @@ class FormPageBase extends Component {
    };
 
    handleChange = (e) => {
-      this.setState({ [e.target.name]: e.target.value });
+      this.setState({ [e.target.name]: e.target.value }, () => {
+         if (this.state.formErrors) {
+            this.setState({ formErrors: this.getFieldValidity(this.state) });
+         }
+      });
    };
 
    componentDidMount() {

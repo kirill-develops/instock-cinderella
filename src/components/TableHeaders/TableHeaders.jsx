@@ -13,12 +13,18 @@ const TableHeaders = ({ headers, handleSort }) => {
             >
                <>
                   <h3 className="header__label">{header.name}</h3>
-                  <img
+                  <button
+                     type="button"
                      onClick={() => handleSort(header)}
-                     src={SortIco}
-                     alt="sort icon"
-                     className="header__icon"
-                  />
+                     className="header__sort-btn"
+                     aria-label={`Sort by ${header.name}`}
+                  >
+                     <img
+                        src={SortIco}
+                        alt=""
+                        className="header__icon"
+                     />
+                  </button>
                </>
             </div>
          ))}

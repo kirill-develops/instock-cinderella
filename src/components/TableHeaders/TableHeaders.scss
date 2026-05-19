@@ -26,6 +26,10 @@
       padding-bottom: 11px;
    }
 
+   &__sort-btn {
+      @include button-icon-wrapper;
+   }
+
    &__icon {
       height: 14px;
       margin-left: 8.94px;

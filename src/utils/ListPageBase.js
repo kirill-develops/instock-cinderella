@@ -12,10 +12,12 @@ class ListPageBase extends QueryPageBase {
 
    toggleModal = (id, name) => {
       this.setState({ toDeleteId: id, toDeleteName: name });
+      document.body.style.overflow = "hidden";
    };
 
    resetDelete = () => {
       this.setState({ toDeleteId: "", toDeleteName: "" });
+      document.body.style.overflow = "";
    };
 
    // subclass overrides this to call the right delete API
@@ -34,6 +36,7 @@ class ListPageBase extends QueryPageBase {
                   "Error deleting item. Please try again.",
                ),
             });
+            this.resetDelete();
          });
    };
 
@@ -49,12 +52,20 @@ class ListPageBase extends QueryPageBase {
             : true;
 
          const sorted = [...this.getDataArray(prevState)].sort((a, b) => {
-            const aValue = String(
-               this.getSortableValue(a, header.key),
-            ).toLowerCase();
-            const bValue = String(
-               this.getSortableValue(b, header.key),
-            ).toLowerCase();
+            const aRaw = this.getSortableValue(a, header.key);
+            const bRaw = this.getSortableValue(b, header.key);
+
+            // ✅ numeric detection — if both values are numeric, sort as numbers
+            const aNum = Number(aRaw);
+            const bNum = Number(bRaw);
+            const bothNumeric = !isNaN(aNum) && !isNaN(bNum) && aRaw !== "";
+
+            if (bothNumeric) {
+               return isAscending ? aNum - bNum : bNum - aNum;
+            }
+
+            const aValue = String(aRaw).toLowerCase();
+            const bValue = String(bRaw).toLowerCase();
             if (aValue < bValue) return isAscending ? -1 : 1;
             if (aValue > bValue) return isAscending ? 1 : -1;
             return 0;

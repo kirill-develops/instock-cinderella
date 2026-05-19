@@ -57,8 +57,6 @@ class WarehousePage extends ListPageBase {
       const { warehouse, isLoading, apiError, toDeleteId, toDeleteName } =
          this.state;
 
-      console.log(apiError);
-
       return (
          <>
             <PageHeader

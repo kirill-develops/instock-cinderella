@@ -22,6 +22,18 @@ class InventoryItemPage extends QueryPageBase {
    render() {
       if (this.state.isLoading) return <SkeletonView variant="detail" />;
 
+      if (!this.state.item) {
+         return (
+            <>
+               <PageHeader
+                  title={"Error"}
+                  onBack={() => this.props.history.goBack()}
+               />
+               <PageError apiError={this.state.apiError || "Item not found."} />
+            </>
+         );
+      }
+
       const {
          item: {
             id,
@@ -34,8 +46,6 @@ class InventoryItemPage extends QueryPageBase {
          },
          apiError,
       } = this.state;
-
-      console.log(this.state);
 
       return (
          <>

@@ -4,8 +4,6 @@ import PageHeader from "../../PageHeader/PageHeader";
 import PageError from "../../PageError/PageError";
 import FormField from "../FormField/FormField";
 
-const NS = "warehouse-form";
-
 const WAREHOUSE_FIELDS = [
    {
       label: "Warehouse Name",
@@ -77,7 +75,7 @@ const WarehouseForm = ({
    onChange,
    onBack,
 }) => {
-   const e = formErrors ?? {};
+   const errors = formErrors ?? {};
 
    const values = {
       name,
@@ -99,10 +97,15 @@ const WarehouseForm = ({
             type={type}
             value={values[name]}
             onChange={onChange}
-            isValid={e[name] === undefined ? undefined : e[name]}
+            isValid={errors[name]}
             errorMessage={error}
          />
       ));
+
+   const ctaLabelClassName =
+      submitLabel !== "Save"
+         ? "warehouse-form__save-button warehouse-form__save-button-add"
+         : "warehouse-form__save-button";
 
    return (
       <>
@@ -113,27 +116,31 @@ const WarehouseForm = ({
          <PageError apiError={apiError} />
          <form
             onSubmit={onSubmit}
-            className={`${NS}__form`}
+            className="warehouse-form__form"
          >
-            <div className={`${NS}__card`}>
-               <h2 className={`${NS}__section-title`}>Warehouse Details</h2>
+            <div className="warehouse-form__card">
+               <h3 className="warehouse-form__section-title">
+                  Warehouse Details
+               </h3>
                {renderFields(WAREHOUSE_FIELDS)}
             </div>
-            <div className={`${NS}__card ${NS}__card--border`}>
-               <h2 className={`${NS}__section-title`}>Contact Details</h2>
+            <div className="warehouse-form__card warehouse-form__card--border">
+               <h3 className="warehouse-form__section-title">
+                  Contact Details
+               </h3>
                {renderFields(CONTACT_FIELDS)}
             </div>
-            <div className={`${NS}__buttons`}>
+            <div className="warehouse-form__buttons">
                <button
                   type="button"
-                  className={`${NS}__cancel-button`}
+                  className="warehouse-form__cancel-button"
                   onClick={onBack}
                >
                   Cancel
                </button>
                <button
                   type="submit"
-                  className={`${NS}__save-button`}
+                  className={ctaLabelClassName}
                >
                   {submitLabel}
                </button>

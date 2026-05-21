@@ -2,12 +2,13 @@ import React from "react";
 import apiUtils from "../utils/apiUtils";
 import ListPageBase from "../utils/ListPageBase";
 import TableHeaders from "../components/TableHeaders/TableHeaders";
-import InventoryListItem from "../components/ListRow/InventoryListItem/InventoryListItem";
+import InventoryListItem from "../components/ListRow/InventoryListItem";
 import DeleteModal from "../components/DeleteModal/DeleteModal";
 import SkeletonTable from "../components/SkeletonTable/SkeletonTable";
 import ListPageHeader from "../components/ListPageHeader/ListPageHeader";
 import PageError from "../components/PageError/PageError";
 import "../styles/Pages.scss";
+import Table from "../components/Table/Table";
 
 const INVENTORY_HEADERS = [
    { name: "INVENTORY ITEM", flex: 1, key: "itemName" },
@@ -37,8 +38,14 @@ class Inventory extends ListPageBase {
    performDelete = (id) => apiUtils.deleteInventory(id);
 
    render() {
-      const { inventoryArr, isLoading, apiError, toDeleteId, toDeleteName } =
-         this.state;
+      const {
+         isLoading,
+         apiError,
+         sortConfig,
+         inventoryArr,
+         toDeleteId,
+         toDeleteName,
+      } = this.state;
 
       return (
          <>
@@ -48,27 +55,30 @@ class Inventory extends ListPageBase {
                ctaText="Add New Item"
             />
             <PageError apiError={apiError} />
-            {
-               <TableHeaders
-                  headers={INVENTORY_HEADERS}
-                  handleSort={this.handleSort}
-               />
-            }
-            {isLoading ? (
-               <SkeletonTable
-                  rows={6}
-                  columns={6}
-                  flexWeights={[1, 0.8, 0.9, 0.6, 0.8, 0.5]}
-               />
-            ) : (
-               inventoryArr.map((itemObj) => (
+            <Table
+               isLoading={isLoading}
+               headers={
+                  <TableHeaders
+                     headers={INVENTORY_HEADERS}
+                     handleSort={this.handleSort}
+                     sortConfig={sortConfig}
+                  />
+               }
+               skeleton={
+                  <SkeletonTable
+                     rows={6}
+                     columns={6}
+                     flexWeights={[1, 0.8, 0.9, 0.6, 0.8, 0.5]}
+                  />
+               }
+               rows={inventoryArr.map((itemObj) => (
                   <InventoryListItem
                      key={itemObj.id}
                      itemObj={itemObj}
                      onDelete={this.toggleModal}
                   />
-               ))
-            )}
+               ))}
+            />
             <DeleteModal
                toDeleteId={toDeleteId}
                toDeleteName={toDeleteName}

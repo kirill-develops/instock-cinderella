@@ -1,21 +1,7 @@
-@use "../styles/partials/colors" as *;
-@use "../styles/partials/variables" as *;
-@use "../styles/partials/mixins" as *;
-
-// ─── Warehouses Page ──────────────────────────────────────────────────────────
-.warehouses {
-   @include cardConfig;
-}
-
-// ─── Inventory Page ───────────────────────────────────────────────────────────
-.inventory {
-   @include cardConfig;
-}
+@use "../styles/partials" as *;
 
 // ─── Warehouse Page (single warehouse detail) ─────────────────────────────────
 .warehouse-page {
-   @include cardConfig;
-
    // info panel — unique to this page
    &__info-panel {
       @include divider-top;
@@ -35,7 +21,7 @@
       @include padding-horizontal-inner;
 
       @include tablet {
-         border-right: 1px solid $color-outline-divider-border-tableSort;
+         border-right: 1px solid $color-border;
          padding-right: 7rem;
          padding-left: 1rem;
       }
@@ -62,7 +48,7 @@
    &__info-group {
       display: flex;
       flex-direction: column;
-      line-height: 20px;
+      line-height: 1.25rem;
 
       @include tablet {
          padding-left: 1rem;
@@ -95,7 +81,7 @@
 
    &__info-label {
       @include font-table-header;
-      color: $color-table-header;
+      color: $color-text-secondary;
       padding-top: 1rem;
 
       @include tablet {
@@ -105,7 +91,7 @@
 
    &__info-value {
       @include font-body-sml;
-      line-height: 20px;
+      line-height: 1.25rem;
    }
 }
 
@@ -133,7 +119,7 @@
 
       @include tablet {
          width: 50%;
-         border-right: 1px solid $color-outline-divider-border-tableSort;
+         border-right: 1px solid $color-border;
          padding-bottom: 0;
       }
    }

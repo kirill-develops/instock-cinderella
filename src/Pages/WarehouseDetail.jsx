@@ -1,13 +1,14 @@
 import React from "react";
 import apiUtils from "../utils/apiUtils";
 import TableHeaders from "../components/TableHeaders/TableHeaders";
-import InventoryListItem from "../components/ListRow/InventoryListItem/InventoryListItem";
+import InventoryListItem from "../components/ListRow/InventoryListItem";
 import DeleteModal from "../components/DeleteModal/DeleteModal";
 import SkeletonTable from "../components/SkeletonTable/SkeletonTable";
 import ListPageBase from "../utils/ListPageBase";
 import PageHeader from "../components/PageHeader/PageHeader";
 import PageError from "../components/PageError/PageError";
 import "../styles/Pages.scss";
+import Table from "../components/Table/Table";
 
 const WAREHOUSE_PAGE_HEADERS = [
    {
@@ -54,8 +55,14 @@ class WarehousePage extends ListPageBase {
    performDelete = (id) => apiUtils.deleteInventory(id);
 
    render() {
-      const { warehouse, isLoading, apiError, toDeleteId, toDeleteName } =
-         this.state;
+      const {
+         isLoading,
+         apiError,
+         sortConfig,
+         warehouse,
+         toDeleteId,
+         toDeleteName,
+      } = this.state;
 
       return (
          <>
@@ -110,30 +117,31 @@ class WarehousePage extends ListPageBase {
                   </div>
                </div>
             )}
-            {/* <div className="warehouse-page__headers-outer"> */}
-            {
-               <TableHeaders
-                  headers={WAREHOUSE_PAGE_HEADERS}
-                  handleSort={this.handleSort}
-               />
-            }
-            {/* </div> */}
-            {isLoading ? (
-               <SkeletonTable
-                  rows={6}
-                  columns={5}
-                  flexWeights={[1, 1, 1, 1, 0.5]}
-               />
-            ) : (
-               warehouse?.inventory.map((item) => (
+            <Table
+               isLoading={isLoading}
+               headers={
+                  <TableHeaders
+                     headers={WAREHOUSE_PAGE_HEADERS}
+                     handleSort={this.handleSort}
+                     sortConfig={sortConfig}
+                  />
+               }
+               skeleton={
+                  <SkeletonTable
+                     rows={6}
+                     columns={5}
+                     flexWeights={[1, 1, 1, 1, 0.5]}
+                  />
+               }
+               rows={warehouse?.inventory.map((item) => (
                   <InventoryListItem
                      key={item.id}
                      itemObj={item}
                      onDelete={this.toggleModal}
                      isWarehouseView
                   />
-               ))
-            )}
+               ))}
+            />
             <DeleteModal
                toDeleteId={toDeleteId}
                toDeleteName={toDeleteName}

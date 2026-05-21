@@ -1,0 +1,65 @@
+@use "variables" as *;
+@use "colors" as *;
+@use "typography" as *;
+@use "breakpoints" as *;
+@use "layout" as *;
+
+@mixin primary-cta-default {
+   @include font-labels-links-buttons;
+   padding-inline: $mobile-outer-padding;
+   height: 2.25rem;
+   min-width: 2.25rem;
+   width: fit-content;
+   border-radius: $input-border-radius;
+   display: flex;
+   justify-content: center;
+   align-items: center;
+   gap: 0.5rem;
+   background-color: $color-interact;
+   color: $color-white;
+   text-decoration: none;
+   border: none;
+   cursor: pointer;
+
+   @include tablet {
+      padding-inline: $tablet-outer-padding;
+      height: 2.375rem;
+   }
+
+   &:hover {
+      background-color: $color-cta-hover;
+   }
+}
+
+@mixin secondary-cta-default {
+   @include primary-cta-default;
+   background-color: $color-white;
+   color: $color-text-secondary;
+   border: 1px solid $color-cloud;
+
+   &:hover {
+      background-color: $color-white;
+      color: $color-interact;
+      border-color: $color-interact;
+   }
+}
+
+@mixin cta-text {
+   &::before {
+      content: "+ ";
+   }
+}
+
+@mixin button-icon-wrapper {
+   @include flex-row;
+   cursor: pointer;
+   background: none;
+   border: none;
+   padding: 0;
+
+   &:focus-visible {
+      outline: 2px solid $color-interact;
+      outline-offset: 2px;
+      border-radius: 3px;
+   }
+}

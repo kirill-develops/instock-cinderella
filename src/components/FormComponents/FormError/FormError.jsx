@@ -4,11 +4,16 @@ import "./FormError.scss";
 
 const FormError = ({ isValid, errorMessage }) =>
    isValid === false && (
-      <div className="form-error">
+      <div
+         className="form-error"
+         role="alert"
+         aria-live="polite"
+      >
          <img
             className="form-error__icon"
             src={errorIcon}
             alt=""
+            aria-hidden="true"
          />
          <p className="form-error__text">{errorMessage}</p>
       </div>

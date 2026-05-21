@@ -2,11 +2,12 @@ import React from "react";
 import apiUtils from "../utils/apiUtils";
 import ListPageBase from "../utils/ListPageBase";
 import TableHeaders from "../components/TableHeaders/TableHeaders";
-import WarehouseListItem from "../components/ListRow/WarehouseListItem/WarehouseListItem";
+import WarehouseListItem from "../components/ListRow/WarehouseListItem";
 import DeleteModal from "../components/DeleteModal/DeleteModal";
 import SkeletonTable from "../components/SkeletonTable/SkeletonTable";
 import ListPageHeader from "../components/ListPageHeader/ListPageHeader";
 import PageError from "../components/PageError/PageError";
+import Table from "../components/Table/Table";
 import "../styles/Pages.scss";
 
 const WAREHOUSE_HEADERS = [
@@ -43,8 +44,14 @@ class Warehouses extends ListPageBase {
    };
 
    render() {
-      const { warehouseArr, isLoading, apiError, toDeleteId, toDeleteName } =
-         this.state;
+      const {
+         sortConfig,
+         isLoading,
+         apiError,
+         warehouseArr,
+         toDeleteId,
+         toDeleteName,
+      } = this.state;
 
       return (
          <>
@@ -54,29 +61,31 @@ class Warehouses extends ListPageBase {
                ctaText="Add New Warehouse"
             />
             <PageError apiError={apiError} />
-            <div className="warehouses__headers">
-               {
+            <Table
+               isLoading={isLoading}
+               headers={
                   <TableHeaders
                      headers={WAREHOUSE_HEADERS}
                      handleSort={this.handleSort}
+                     sortConfig={sortConfig}
                   />
                }
-            </div>
-            {isLoading ? (
-               <SkeletonTable
-                  rows={6}
-                  columns={5}
-                  flexWeights={[0.8, 1, 0.9, 1.1, 0.5]}
-               />
-            ) : (
-               warehouseArr.map((warehouseObj) => (
+               skeleton={
+                  <SkeletonTable
+                     rows={6}
+                     columns={5}
+                     flexWeights={[0.8, 1, 0.9, 1.1, 0.5]}
+                  />
+               }
+               rows={warehouseArr.map((warehouseObj) => (
                   <WarehouseListItem
                      key={warehouseObj.id}
                      warehouseObj={warehouseObj}
                      onDelete={this.toggleModal}
                   />
-               ))
-            )}
+               ))}
+            />
+
             <DeleteModal
                toDeleteId={toDeleteId}
                toDeleteName={toDeleteName}

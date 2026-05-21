@@ -6,7 +6,9 @@ import FormField from "../FormField/FormField";
 import FormError from "../FormError/FormError";
 
 const CATEGORIES = ["Health", "Gear", "Accessories", "Apparel", "Electronics"];
-const NS = "inventory-form";
+const STATUS_OPTIONS = ["In Stock", "Out of Stock"];
+
+const slugify = (str) => str.toLowerCase().replace(/\s+/g, "-");
 
 const InventoryForm = ({
    title,
@@ -25,7 +27,12 @@ const InventoryForm = ({
    onChange,
    onBack,
 }) => {
-   const e = formErrors ?? {};
+   const error = formErrors ?? {};
+
+   const ctaLabelClassName =
+      submitLabel !== "Save"
+         ? "inventory-form__save-button inventory-form__save-button-add"
+         : "inventory-form__save-button";
 
    return (
       <>
@@ -35,11 +42,11 @@ const InventoryForm = ({
          />
          <PageError apiError={apiError} />
          <form
-            className={`${NS}__form`}
+            className="inventory-form__form"
             onSubmit={onSubmit}
          >
-            <div className={`${NS}__card`}>
-               <h3 className={`${NS}__section-title`}>Item Details</h3>
+            <div className="inventory-form__card">
+               <h3 className="inventory-form__section-title">Item Details</h3>
 
                <FormField
                   label="Item Name"
@@ -47,38 +54,40 @@ const InventoryForm = ({
                   type="text"
                   value={itemName}
                   onChange={onChange}
-                  isValid={e.itemName}
+                  isValid={error.itemName}
                   errorMessage="This field is required"
                />
 
-               <div className={`${NS}__block`}>
-                  <label className={`${NS}__label`}>Description</label>
+               <div className="inventory-form__field">
+                  <label className="inventory-form__label">Description</label>
                   <textarea
                      name="description"
                      placeholder="Please enter item description"
                      autoComplete="off"
                      value={description}
                      onChange={onChange}
-                     className={`${NS}__description${
-                        e.description === false
-                           ? ` ${NS}__description--error`
+                     className={`inventory-form__description${
+                        error.description === false
+                           ? ` inventory-form__description--error`
                            : ""
                      }`}
                   />
                   <FormError
-                     isValid={e.description}
+                     isValid={error.description}
                      errorMessage="Minimum 10 characters required"
                   />
                </div>
 
-               <div className={`${NS}__block`}>
-                  <label className={`${NS}__label`}>Category</label>
+               <div className="inventory-form__field">
+                  <label className="inventory-form__label">Category</label>
                   <select
                      name="category"
                      value={category}
                      onChange={onChange}
-                     className={`${NS}__dropdown${
-                        e.category === false ? ` ${NS}__dropdown--error` : ""
+                     className={`inventory-form__dropdown${
+                        error.category === false
+                           ? ` inventory-form__dropdown--error`
+                           : ""
                      }`}
                   >
                      <option
@@ -97,43 +106,48 @@ const InventoryForm = ({
                      ))}
                   </select>
                   <FormError
-                     isValid={e.category}
+                     isValid={error.category}
                      errorMessage="This field is required"
                   />
                </div>
             </div>
 
-            <div className={`${NS}__card ${NS}__card--border`}>
-               <h3 className={`${NS}__section-title`}>Item Availability</h3>
+            <div className="inventory-form__card inventory-form__card--border">
+               <h3 className="inventory-form__section-title">
+                  Item Availability
+               </h3>
 
-               <div className={`${NS}__block`}>
-                  <label className={`${NS}__label`}>Status</label>
-                  <div className={`${NS}__radio-group`}>
-                     {["In Stock", "Out of Stock"].map((val) => (
-                        <div
-                           key={val}
-                           className={`${NS}__radio-option`}
-                        >
-                           <input
-                              type="radio"
-                              id={val}
-                              name="status"
-                              value={val}
-                              checked={status === val}
-                              onChange={onChange}
-                              className={`${NS}__radio`}
-                           />
-                           <label
-                              className={`${NS}__radio-label`}
-                              htmlFor={val}
+               <div className="inventory-form__field">
+                  <label className="inventory-form__label">Status</label>
+                  <div className="inventory-form__radio-group">
+                     {STATUS_OPTIONS.map((val) => {
+                        const id = `status-${slugify(val)}`;
+                        return (
+                           <div
+                              key={val}
+                              className="inventory-form__radio-option"
                            >
-                              {val}
-                           </label>
-                        </div>
-                     ))}
+                              <input
+                                 type="radio"
+                                 id={id}
+                                 name="status"
+                                 value={val}
+                                 checked={status === val}
+                                 onChange={onChange}
+                                 className="inventory-form__radio"
+                              />
+                              <label
+                                 className="inventory-form__radio-label"
+                                 htmlFor={val}
+                              >
+                                 {val}
+                              </label>
+                           </div>
+                        );
+                     })}
                   </div>
                   <FormError
-                     isValid={e.status}
+                     isValid={error.status}
                      errorMessage="This field is required"
                   />
                </div>
@@ -145,21 +159,21 @@ const InventoryForm = ({
                      type="number"
                      value={quantity}
                      onChange={onChange}
-                     isValid={e.quantity}
+                     isValid={error.quantity}
                      errorMessage="This field is required"
                      min={0}
                   />
                )}
 
-               <div className={`${NS}__block`}>
-                  <label className={`${NS}__label`}>Warehouse</label>
+               <div className="inventory-form__field">
+                  <label className="inventory-form__label">Warehouse</label>
                   <select
                      name="warehouseName"
                      value={warehouseName}
                      onChange={onChange}
-                     className={`${NS}__dropdown${
-                        e.warehouseName === false
-                           ? ` ${NS}__dropdown--error`
+                     className={`inventory-form__dropdown${
+                        error.warehouseName === false
+                           ? ` inventory-form__dropdown--error`
                            : ""
                      }`}
                   >
@@ -179,23 +193,23 @@ const InventoryForm = ({
                      ))}
                   </select>
                   <FormError
-                     isValid={e.warehouseName}
+                     isValid={error.warehouseName}
                      errorMessage="This field is required"
                   />
                </div>
             </div>
 
-            <div className={`${NS}__buttons`}>
+            <div className="inventory-form__buttons">
                <button
                   type="button"
-                  className={`${NS}__cancel-button`}
+                  className="inventory-form__cancel-button"
                   onClick={onBack}
                >
                   Cancel
                </button>
                <button
                   type="submit"
-                  className={`${NS}__save-button`}
+                  className={ctaLabelClassName}
                >
                   {submitLabel}
                </button>

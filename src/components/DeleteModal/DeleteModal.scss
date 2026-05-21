@@ -1,23 +1,30 @@
-@use "../../styles/partials/colors" as *;
-@use "../../styles/partials/variables" as *;
-@use "../../styles/partials/mixins" as *;
+@use "../../styles/partials/" as *;
 
 .delete-modal-wrapper {
-   @include deleteHousing;
+   position: fixed;
+   inset: 0;
+   z-index: 1000;
+   overflow: hidden;
+   display: flex;
+   justify-content: center;
+   background-color: rgba(19, 24, 44, 0.7);
 }
 
 .delete-modal {
-   background-color: $color-white;
-   @include padding-delete-inner;
-   height: 100vh;
    position: relative;
+   padding: 3.75rem $mobile-outer-padding $mobile-inner-padding
+      $mobile-outer-padding;
+   height: 100dvh;
+   width: 100%;
+   background-color: $color-white;
 
    @include tablet {
+      @include site-box-shadow;
       max-width: 42rem;
       height: fit-content;
       margin-top: 11.563rem;
+      padding: 2.5rem 4rem;
       border-radius: 3px;
-      @include site-border;
    }
 
    &__header {
@@ -31,58 +38,47 @@
    }
 
    &__buttons-block {
-      display: flex;
-      flex-wrap: nowrap;
-      position: fixed;
-      bottom: $mobile-inner-padding;
-      width: calc(100% - (2 * $mobile-outer-padding));
-
-      @include tablet {
-         position: initial;
-         justify-content: flex-end;
-         width: 100%;
-      }
-   }
-
-   &__button-housing {
+      @include flex-row;
+      gap: 0.5rem;
       width: 100%;
 
       @include tablet {
-         width: fit-content;
-      }
-
-      &:nth-child(n) {
-         padding-right: 8px;
-      }
-
-      &:nth-child(2n) {
-         padding-left: 8px;
+         justify-content: flex-end;
+         width: 100%;
       }
    }
 
    &__button {
       &--cancel {
          @include secondary-cta-default;
+         width: 100%;
+
+         @include tablet {
+            width: fit-content;
+         }
       }
 
       &--delete {
-         @include delete-cta-default;
+         @include primary-cta-default;
+         width: 100%;
+         background-color: $color-error;
+         color: $color-white;
+
+         @include tablet {
+            width: fit-content;
+         }
       }
    }
 
-   //  &__close-btn {
-   //     @include button-icon-wrapper;
-   //  }
+   &__close-btn {
+      @include button-icon-wrapper;
+      position: absolute;
+      right: $mobile-inner-padding;
+      top: $mobile-inner-padding;
+   }
 
    &__icon {
-      position: absolute;
-      right: 21px;
-      top: 21px;
-      aspect-ratio: 1;
       height: 14px;
-
-      &:hover {
-         cursor: pointer;
-      }
+      aspect-ratio: 1;
    }
 }

@@ -1,21 +1,15 @@
-@use '../../styles/partials/mixins'as *;
-@use '../../styles/partials/variables'as *;
+@use "../../styles/partials/" as *;
 
 .footer {
-  min-height: 6rem;
-  padding-top: auto;
-  background-color: $color-background-light;
-  display: flex;
-  justify-content: center;
-  align-items: center;
+   @include flex-row;
+   min-height: 6rem;
 
+   @include desktop {
+      min-height: 7.125rem;
+   }
 
-  @include desktop {
-    min-height: 7.125rem;
-  }
-
-  &__body {
-    @include font-body-sml;
-    color: $color-footer-text;
-  }
+   &__body {
+      @include font-body-sml;
+      color: $color-text-secondary;
+   }
 }

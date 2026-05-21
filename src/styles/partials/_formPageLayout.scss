@@ -1,0 +1,76 @@
+@use "./colors" as *;
+@use "./variables" as *;
+@use "./breakpoints" as *;
+@use "./typography" as *;
+@use "./layout" as *;
+@use "./buttons" as *;
+@use "./tags" as *;
+
+@mixin form-page-layout {
+   &__form {
+      display: flex;
+      flex-direction: column;
+
+      @include tablet {
+         flex-direction: row;
+         justify-content: center;
+         flex-wrap: wrap;
+      }
+   }
+
+   &__card {
+      @include padding-horizontal-inner;
+      display: flex;
+      flex-direction: column;
+
+      @include tablet {
+         width: 50%;
+         margin-block: 1.5rem;
+         gap: $mobile-inner-padding;
+      }
+
+      &--border {
+         margin-bottom: 1.5rem;
+
+         @include tablet {
+            @include divider-left;
+         }
+      }
+   }
+
+   &__section-title {
+      @include font-subheader;
+      padding-top: 1rem;
+
+      @include tablet {
+         padding-top: 0.5rem;
+         padding-bottom: 1rem;
+      }
+   }
+
+   &__buttons {
+      @include padding-horizontal-inner;
+      padding-block: 1rem;
+      display: flex;
+      flex-direction: row;
+      gap: 1rem;
+      background-color: $color-background-light;
+
+      @include tablet {
+         width: 100%;
+         justify-content: flex-end;
+      }
+   }
+
+   &__cancel-button {
+      @include secondary-cta-default;
+   }
+
+   &__save-button {
+      @include primary-cta-default;
+
+      &-add {
+         @include cta-text;
+      }
+   }
+}

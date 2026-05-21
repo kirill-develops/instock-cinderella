@@ -1,62 +1,53 @@
-@use "../../styles/partials/variables" as *;
-@use "../../styles/partials/mixins" as *;
-@use "../../styles/partials/colors" as *;
+@use "../../styles/partials/" as *;
 
 .header-wrapper {
-   @include tabletHeaders;
+   display: none;
+   padding-inline: $tablet-inner-padding;
+
+   @include tablet {
+      @include flex-row;
+      width: 100%;
+      background-color: $color-background-light;
+   }
+
+   @include desktop {
+      padding-inline: $desktop-inner-padding;
+   }
 }
 
 .header {
-   display: none;
+   display: inline-flex;
 
    @include tablet {
-      flex: 1;
-      display: inline-flex;
       flex-wrap: nowrap;
       justify-content: flex-start;
       align-items: center;
-      padding-right: $mobile-outer-padding;
-      width: 50%;
    }
 
    &__label {
       @include font-table-header;
       white-space: nowrap;
-      padding-top: 11px;
-      padding-bottom: 11px;
+      padding-block: 11px;
    }
 
    &__sort-btn {
       @include button-icon-wrapper;
+
+      &--active {
+         opacity: 0.6;
+      }
    }
 
    &__icon {
       height: 14px;
-      margin-left: 8.94px;
-
-      &:hover {
-         cursor: pointer;
-      }
-   }
-
-   &:first-child {
-      padding-left: $tablet-inner-padding;
-
-      @include desktop {
-         padding-left: $desktop-inner-padding;
-      }
+      aspect-ratio: 1;
+      margin-left: 0.4rem;
    }
 
    &:last-child {
       justify-content: flex-end;
-      flex: 0.5;
-      padding-right: $tablet-inner-padding;
 
-      @include desktop {
-         padding-right: $desktop-inner-padding;
-      }
-
-      .header__icon {
+      .header__sort-btn {
          display: none;
       }
    }

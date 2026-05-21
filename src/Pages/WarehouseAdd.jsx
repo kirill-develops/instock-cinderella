@@ -38,7 +38,7 @@ class AddWarehousePage extends FormPageBase {
       return (
          <WarehouseForm
             title="Add New Warehouse"
-            submitLabel="+ Add Warehouse"
+            submitLabel="Add Warehouse"
             {...this.state}
             onSubmit={this.submitHandler}
             onChange={this.handleChange}

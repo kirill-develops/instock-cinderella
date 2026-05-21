@@ -1,14 +1,17 @@
-import React from 'react';
-import './Footer.scss';
+import React from "react";
+import "./Footer.scss";
 
 const Footer = () => {
+   const currentYear = new Date().getFullYear();
 
-  return (
-
-    <div className='footer'>
-      <h3 className='footer__body'>© InStock Inc. All Rights Reserved.</h3>
-    </div>
-  )
-}
+   return (
+      <footer
+         className="footer"
+         role="contentinfo"
+      >
+         <p className="footer__body">{`${currentYear} InStock Inc. All Rights Reserved.`}</p>
+      </footer>
+   );
+};
 
 export default Footer;

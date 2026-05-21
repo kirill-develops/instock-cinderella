@@ -1,16 +1,27 @@
 // Primary Colors
-$color-instock-black: #13182C;
-$color-instock-indigo: #2E66E5;
-$color-white: #FFFFFF;
+$color-black: #13182c;
+$color-indigo: #2e66e5;
+$color-white: #ffffff;
 
 // Secondary Colors
-$color-slate: #5C667E;
-$color-cloud: #BDC5D5;
+$color-slate: #5c667e;
+$color-cloud: #bdc5d5;
 
 // Background Colors
 $color-graphite: #232940;
-$color-lightgrey: #F7F8F9;
+$color-lightgrey: #f7f8f9;
 
 // Supporting Colors
 $color-green: #158463;
-$color-red: #C94515;
+$color-red: #c94515;
+
+// color applications
+$color-interact: $color-indigo;
+$color-border: $color-cloud;
+$color-background-dark: $color-graphite;
+$color-background-light: $color-lightgrey;
+$color-success: $color-green;
+$color-error: $color-red;
+$color-cta-hover: $color-graphite;
+$color-text-primary: $color-black;
+$color-text-secondary: $color-slate;

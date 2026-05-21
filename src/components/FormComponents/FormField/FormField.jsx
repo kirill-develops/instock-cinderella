@@ -1,4 +1,4 @@
-import errorIcon from "../../../assets/icons/error-24px.svg";
+import FormError from "../FormError/FormError";
 import "./FormField.scss";
 
 const FormField = ({
@@ -29,14 +29,10 @@ const FormField = ({
          {...rest}
       />
       {isValid === false && (
-         <div className="form-field__error-message">
-            <img
-               className="form-field__error-icon"
-               src={errorIcon}
-               alt=""
-            />
-            <p className="form-field__error-text">{errorMessage}</p>
-         </div>
+         <FormError
+            isValid={isValid}
+            errorMessage={errorMessage}
+         />
       )}
    </div>
 );

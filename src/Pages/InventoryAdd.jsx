@@ -40,7 +40,7 @@ class AddInventoryItem extends FormPageBase {
       return (
          <InventoryForm
             title="Add New Inventory Item"
-            submitLabel="+ Add Item"
+            submitLabel="Add Item"
             {...this.state}
             isInStock={this.isInStock()}
             onSubmit={this.submitHandler}

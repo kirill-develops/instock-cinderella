@@ -1,5 +1,20 @@
-@use "../../styles/partials/mixins" as *;
+@use "../../styles/partials/" as *;
 
 .page-layout {
-   @include cardConfig;
+   @include padding-horizontal-outer;
+   width: 100%;
+   flex: 1;
+
+   &__inner {
+      @include site-box-shadow;
+      margin-top: -4rem;
+      padding-top: $tablet-outer-padding;
+      width: 100%;
+      border-radius: 3px;
+      background-color: $color-white;
+
+      @include tablet {
+         margin-top: -5.75rem;
+      }
+   }
 }

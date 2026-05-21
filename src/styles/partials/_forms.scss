@@ -1,0 +1,33 @@
+@use "variables" as *;
+@use "colors" as *;
+@use "typography" as *;
+@use "breakpoints" as *;
+
+@mixin form {
+   @include font-body-med;
+   font-family: $font-stack;
+   height: 36px;
+   width: 100%;
+   margin-top: 0.25rem;
+   padding-inline: $mobile-outer-padding;
+   border-radius: $input-border-radius;
+   border: 1px solid $color-border;
+   color: $color-text-primary;
+
+   @include tablet {
+      height: 38px;
+   }
+
+   &::placeholder {
+      color: $color-text-secondary;
+   }
+
+   &:focus {
+      border-color: $color-interact;
+      box-shadow: 0 0 0 2px rgba($color-interact, 0.2);
+   }
+
+   &--error {
+      border: solid 1px $color-error;
+   }
+}

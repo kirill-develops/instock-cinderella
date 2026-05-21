@@ -1,15 +1,112 @@
+@use "./breakpoints" as *;
+@use "./colors" as *;
+
 @font-face {
-    font-family: 'Titillium';
-    src: url('../../assets/fonts/TitilliumWeb-Regular.ttf');
-    font-weight: 400;
+   font-family: "Titillium";
+   src: url("../../assets/fonts/TitilliumWeb-Regular.ttf");
+   font-weight: 400;
+   font-display: swap;
 }
 
 @font-face {
-    font-family: 'Titillium';
-    src: url('../../assets/fonts/TitilliumWeb-SemiBold.ttf');
-    font-weight: 600;
+   font-family: "Titillium";
+   src: url("../../assets/fonts/TitilliumWeb-SemiBold.ttf");
+   font-weight: 600;
+   font-display: swap;
 }
 
-$font-stack: 'Titillium',
-'sans-serif';
+$font-stack: "Titillium", sans-serif;
 $root-font-size: 100%;
+
+@mixin font-header {
+   font-weight: 600;
+   font-size: 1.75rem;
+   line-height: 2.25rem;
+
+   @include tablet {
+      font-size: 2rem;
+      line-height: 2.5rem;
+   }
+}
+
+@mixin font-subheader {
+   font-weight: 600;
+   font-size: 1.25rem;
+   line-height: 1.75rem;
+
+   @include tablet {
+      font-size: 1.5rem;
+      line-height: 2rem;
+   }
+}
+
+@mixin font-labels-links-buttons {
+   font-weight: 600;
+   font-size: 0.8125rem;
+   line-height: 1.25rem;
+
+   @include tablet {
+      font-size: 0.875rem;
+      line-height: 1.375rem;
+   }
+}
+
+@mixin font-table-header {
+   color: $color-text-secondary;
+   font-weight: 600;
+   font-size: 0.6875rem;
+   line-height: 1rem;
+
+   @include tablet {
+      font-size: 0.75rem;
+      line-height: 1.125rem;
+   }
+}
+
+@mixin font-nav-link {
+   color: $color-cloud;
+   // font-weight: 600;
+   font-size: 0.8125rem;
+   line-height: 1.125rem;
+
+   @include tablet {
+      font-size: 0.875rem;
+      line-height: 1.375rem;
+   }
+}
+
+@mixin font-body-lrg {
+   color: $color-text-primary;
+   font-weight: 400;
+   font-size: 0.9375rem;
+   line-height: 1.625rem;
+
+   @include tablet {
+      font-size: 1rem;
+      line-height: 1.75rem;
+   }
+}
+
+@mixin font-body-med {
+   color: $color-text-primary;
+   font-weight: 400;
+   font-size: 0.8125rem;
+   line-height: 1.25rem;
+
+   @include tablet {
+      font-size: 0.875rem;
+      line-height: 1.375rem;
+   }
+}
+
+@mixin font-body-sml {
+   color: $color-text-primary;
+   font-weight: 400;
+   font-size: 0.6875rem;
+   line-height: 1rem;
+
+   @include tablet {
+      font-size: 0.75rem;
+      line-height: 1.125rem;
+   }
+}

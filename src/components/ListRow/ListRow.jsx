@@ -1,8 +1,8 @@
-// src/components/ListRow/ListRow.jsx
 import React from "react";
 import { Link } from "react-router-dom";
 import DeleteIco from "../../assets/icons/delete_outline-24px.svg";
 import EditIco from "../../assets/icons/edit-24px.svg";
+import ListRowCell from "./ListRowCell";
 import "./ListRow.scss";
 
 const ListRow = ({
@@ -17,50 +17,53 @@ const ListRow = ({
    children,
 }) => {
    return (
-      <div className="list-row">
-         <div className="list-row__inner">
-            <div className="list-row__block">
-               <div
-                  className={`list-row__label list-row__label--main-${variant}`}
-               >
-                  <span className="list-row__label--txt">{primaryLabel}</span>
-                  <Link
-                     to={detailRoute}
-                     className="list-row__info--main-link"
-                  >
-                     <p className="list-row__info--main">{primaryText} &gt;</p>
-                  </Link>
-               </div>
+      <div
+         role="row"
+         className="list-row"
+      >
+         <ListRowCell
+            label={primaryLabel}
+            className={`list-row__label--main-${variant}`}
+         >
+            <Link
+               to={detailRoute}
+               className="list-row__info--main-link"
+            >
+               <p className="list-row__info--main">{primaryText}</p>
+            </Link>
+         </ListRowCell>
 
-               {children}
+         {children}
 
-               <div
-                  className={`list-row__actions-block list-row__actions-block-${variant}`}
-               >
-                  <button
-                     onClick={() => onDelete(id, deleteName)}
-                     className="list-row__delete-btn"
-                     aria-label={`Delete ${deleteName}`}
-                  >
-                     <img
-                        src={DeleteIco}
-                        alt=""
-                        className="list-row__icon--delete"
-                     />
-                  </button>
-                  <Link
-                     to={editRoute}
-                     className="list-row__link"
-                     aria-label={`Edit ${deleteName}`}
-                  >
-                     <img
-                        src={EditIco}
-                        alt=""
-                        className="list-row__icon--edit"
-                     />
-                  </Link>
-               </div>
-            </div>
+         <div
+            role="cell"
+            className={`list-row__actions-block list-row__actions-block-${variant}`}
+         >
+            <button
+               type="button"
+               onClick={() => onDelete(id, deleteName)}
+               className="list-row__delete-btn"
+               aria-label={`Delete ${deleteName}`}
+            >
+               <img
+                  src={DeleteIco}
+                  alt=""
+                  aria-hidden="true"
+                  className="list-row__icon"
+               />
+            </button>
+            <Link
+               to={editRoute}
+               className="list-row__link"
+               aria-label={`Edit ${primaryText}`}
+            >
+               <img
+                  src={EditIco}
+                  alt=""
+                  aria-hidden="true"
+                  className="list-row__icon"
+               />
+            </Link>
          </div>
       </div>
    );

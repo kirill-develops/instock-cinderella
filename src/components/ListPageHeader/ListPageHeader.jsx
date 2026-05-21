@@ -1,7 +1,14 @@
 import { Link } from "react-router-dom";
 import "./ListPageHeader.scss";
+import SearchIco from "../../assets/icons/search-24px.svg";
 
-const ListPageHeader = ({ title, ctaRoute, ctaText }) => (
+const ListPageHeader = ({
+   title,
+   ctaRoute,
+   ctaText,
+   onSearch,
+   searchValue,
+}) => (
    <div className="list-header">
       <h1 className="list-header__title">{title}</h1>
       <div className="list-header__actions">
@@ -11,16 +18,27 @@ const ListPageHeader = ({ title, ctaRoute, ctaText }) => (
                name="search"
                placeholder="Search..."
                className="list-header__search"
+               aria-label={`Search ${title}`}
+               onChange={onSearch}
+               value={searchValue}
+            />
+            <img
+               src={SearchIco}
+               alt=""
+               aria-hidden="true"
+               className="list-header__search-icon"
             />
          </div>
-         <div className="list-header__cta-housing">
-            <Link
-               to={ctaRoute}
-               className="list-header__cta"
-            >
-               <span className="list-header__cta-text">{ctaText}</span>
-            </Link>
-         </div>
+         {ctaRoute && ctaText && (
+            <div className="list-header__cta-housing">
+               <Link
+                  to={ctaRoute}
+                  className="list-header__cta"
+               >
+                  {ctaText}
+               </Link>
+            </div>
+         )}
       </div>
    </div>
 );

@@ -1,8 +1,8 @@
 import React from "react";
-import ListRow from "../ListRow";
-import "./WarehouseListItem.scss";
+import ListRow from "./ListRow";
+import ListRowCell from "./ListRowCell";
 
-function WarehouseItem({ warehouseObj, onDelete }) {
+export default function WarehouseItem({ warehouseObj, onDelete }) {
    const { address, city, country, name, contact, id } = warehouseObj;
 
    return (
@@ -16,24 +16,28 @@ function WarehouseItem({ warehouseObj, onDelete }) {
          deleteName={name}
          onDelete={onDelete}
       >
-         <div className="list-row__label warehouse-item__label--addy">
-            <span className="list-row__label--txt">ADDRESS</span>
+         <ListRowCell
+            label={"ADDRESS"}
+            className={"list-row__label--addy"}
+         >
             <p className="list-row__info">{address},</p>
             <p className="list-row__info">
                {city}, {country}
             </p>
-         </div>
-         <div className="list-row__label warehouse-item__label--contact">
-            <span className="list-row__label--txt">CONTACT NAME</span>
+         </ListRowCell>
+         <ListRowCell
+            label={"CONTACT NAME"}
+            className={"list-row__label--contact"}
+         >
             <p className="list-row__info">{contact.name}</p>
-         </div>
-         <div className="list-row__label warehouse-item__label--details">
-            <span className="list-row__label--txt">CONTACT INFORMATION</span>
+         </ListRowCell>
+         <ListRowCell
+            label={"CONTACT INFORMATION"}
+            className={"list-row__label--details"}
+         >
             <p className="list-row__info">{contact.phone}</p>
             <p className="list-row__info">{contact.email}</p>
-         </div>
+         </ListRowCell>
       </ListRow>
    );
 }
-
-export default WarehouseItem;

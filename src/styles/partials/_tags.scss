@@ -1,0 +1,33 @@
+@use "./colors" as *;
+@use "./variables" as *;
+@use "./breakpoints" as *;
+@use "./typography" as *;
+
+@mixin base-tag {
+   @include font-labels-links-buttons;
+   height: 24px;
+   padding-left: 8px;
+   padding-right: 8px;
+   border-radius: $input-border-radius;
+   display: flex;
+   align-items: center;
+   justify-content: center;
+   width: fit-content;
+   white-space: nowrap;
+
+   @include tablet {
+      height: 26px;
+   }
+}
+
+@mixin tag-out-stock {
+   @include base-tag;
+   color: $color-error;
+   background-color: rgba($color-error, 0.07);
+}
+
+@mixin tag-in-stock {
+   @include base-tag;
+   color: $color-success;
+   background-color: rgba($color-success, 0.07);
+}

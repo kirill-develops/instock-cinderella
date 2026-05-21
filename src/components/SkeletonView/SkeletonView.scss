@@ -1,6 +1,4 @@
-@use "../../styles/partials/colors" as *;
-@use "../../styles/partials/variables" as *;
-@use "../../styles/partials/mixins" as *;
+@use "../../styles/partials/" as *;
 
 // Defined outside .skeleton-form so @extend works across all nested selectors
 %shimmer {

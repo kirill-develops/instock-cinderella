@@ -1,5 +1,4 @@
 import React from "react";
-import apiUtils from "utils/apiUtils";
 import ListPageBase from "lib/ListPageBase";
 import TableHeaders from "components/TableHeaders/TableHeaders";
 import WarehouseListItem from "components/ListRow/WarehouseListItem";
@@ -11,6 +10,7 @@ import Table from "components/Table/Table";
 import "styles/Pages.scss";
 import { WAREHOUSE_HEADERS } from "constants/warehouse";
 import { ROUTES } from "constants/routes";
+import warehouseService from "services/warehouseService";
 
 class Warehouses extends ListPageBase {
    constructor(props) {
@@ -25,10 +25,10 @@ class Warehouses extends ListPageBase {
       };
    }
 
-   fetchData = () => apiUtils.getAllWarehouses().then((r) => r.data);
+   fetchData = () => warehouseService.getAll();
    getDataArray = (state) => state.warehouseArr;
    setDataArray = (arr) => ({ warehouseArr: arr });
-   performDelete = (id) => apiUtils.deleteWarehouse(id);
+   performDelete = (id) => warehouseService.delete(id);
 
    // nested key traversal for contact.name / contact.email
    getSortableValue = (obj, key) => {

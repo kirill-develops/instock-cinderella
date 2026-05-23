@@ -1,15 +1,18 @@
 import React from "react";
 import InventoryForm from "components/FormComponents/InventoryForm/InventoryForm";
-import apiUtils from "utils/apiUtils";
 import SkeletonView from "components/SkeletonView/SkeletonView";
 import InventoryFormBase from "lib/InventoryFormBase";
 import { ROUTES } from "constants/routes";
+import inventoryService from "services/inventoryService";
+import warehouseService from "services/warehouseService";
 
 class AddInventoryItem extends InventoryFormBase {
    prefetchData = () =>
-      apiUtils.getAllWarehouses().then((r) => ({ warehouseArr: r.data }));
+      warehouseService
+         .getAll()
+         .then((warehouses) => ({ warehouseArr: warehouses }));
 
-   submitData = (payload) => apiUtils.addInventory(payload);
+   submitData = (formState) => inventoryService.add(formState);
    getRedirectPath = () => ROUTES.INVENTORY.LIST;
 
    render() {

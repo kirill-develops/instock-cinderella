@@ -1,5 +1,4 @@
 import React from "react";
-import apiUtils from "utils/apiUtils";
 import ListPageBase from "lib/ListPageBase";
 import TableHeaders from "components/TableHeaders/TableHeaders";
 import InventoryListItem from "components/ListRow/InventoryListItem";
@@ -11,6 +10,7 @@ import "styles/Pages.scss";
 import Table from "components/Table/Table";
 import { INVENTORY_HEADERS } from "constants/inventory";
 import { ROUTES } from "constants/routes";
+import inventoryService from "services/inventoryService";
 
 class Inventory extends ListPageBase {
    constructor(props) {
@@ -25,10 +25,10 @@ class Inventory extends ListPageBase {
       };
    }
 
-   fetchData = () => apiUtils.getAllInventory().then((r) => r.data);
+   fetchData = () => inventoryService.getAll();
    getDataArray = (state) => state.inventoryArr;
    setDataArray = (arr) => ({ inventoryArr: arr });
-   performDelete = (id) => apiUtils.deleteInventory(id);
+   performDelete = (id) => inventoryService.delete(id);
 
    render() {
       const {

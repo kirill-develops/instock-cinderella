@@ -1,5 +1,4 @@
 import React from "react";
-import apiUtils from "utils/apiUtils";
 import TableHeaders from "components/TableHeaders/TableHeaders";
 import InventoryListItem from "components/ListRow/InventoryListItem";
 import DeleteModal from "components/DeleteModal/DeleteModal";
@@ -13,6 +12,7 @@ import { WAREHOUSE_INVENTORY_HEADERS } from "constants/warehouse";
 import { ROUTES } from "constants/routes";
 import SkeletonView from "components/SkeletonView/SkeletonView";
 import { ERROR_MESSAGES } from "constants/messages";
+import warehouseService from "services/warehouseService";
 
 class WarehousePage extends ListPageBase {
    constructor(props) {
@@ -27,14 +27,14 @@ class WarehousePage extends ListPageBase {
       };
    }
 
-   fetchData = (id) => apiUtils.getWarehouseById(id).then((r) => r.data);
+   fetchData = (id) => warehouseService.getById(id);
    fetchErrorMessage = ERROR_MESSAGES.NOT_FOUND_WAREHOUSE;
    setData = (warehouse) => ({ warehouse });
    getDataArray = (state) => state.warehouse?.inventory || [];
    setDataArray = (arr, prevState) => ({
       warehouse: { ...prevState.warehouse, inventory: arr },
    });
-   performDelete = (id) => apiUtils.deleteInventory(id);
+   performDelete = (id) => warehouseService.delete(id);
 
    render() {
       if (this.state.isLoading) return <SkeletonView variant="warehouse" />;

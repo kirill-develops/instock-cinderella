@@ -1,25 +1,26 @@
 import React from "react";
 import InventoryForm from "components/FormComponents/InventoryForm/InventoryForm";
-import apiUtils from "utils/apiUtils";
 import SkeletonView from "components/SkeletonView/SkeletonView";
 import InventoryFormBase from "lib/InventoryFormBase";
 import { ROUTES } from "constants/routes";
+import inventoryService from "services/inventoryService";
+import warehouseService from "services/warehouseService";
 
 class EditInventoryItem extends InventoryFormBase {
    prefetchData = () => {
       const { id } = this.props.match.params;
 
       return Promise.all([
-         apiUtils.getInventoryById(id),
-         apiUtils.getAllWarehouses(),
-      ]).then(([inv, warehouses]) => ({
-         warehouseArr: warehouses.data,
-         ...inv.data,
+         inventoryService.getById(id),
+         warehouseService.getAll(),
+      ]).then(([item, warehouses]) => ({
+         warehouseArr: warehouses,
+         ...item,
       }));
    };
 
    submitData = (payload) =>
-      apiUtils.updateInventory(this.props.match.params.id, payload);
+      inventoryService.update(this.props.match.params.id, payload);
    getRedirectPath = () => ROUTES.INVENTORY.DETAIL(this.props.match.params.id);
 
    render() {

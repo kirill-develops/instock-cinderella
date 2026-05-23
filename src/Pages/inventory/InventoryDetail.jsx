@@ -1,5 +1,4 @@
 import React from "react";
-import apiUtils from "utils/apiUtils";
 import QueryPageBase from "lib/QueryPageBase";
 import PageHeader from "components/PageHeader/PageHeader";
 import "styles/Pages.scss";
@@ -7,6 +6,7 @@ import SkeletonView from "components/SkeletonView/SkeletonView";
 import PageError from "components/PageError/PageError";
 import { ROUTES } from "constants/routes";
 import { ERROR_MESSAGES } from "constants/messages";
+import inventoryService from "services/inventoryService";
 
 class InventoryItemPage extends QueryPageBase {
    constructor(props) {
@@ -18,7 +18,7 @@ class InventoryItemPage extends QueryPageBase {
       };
    }
 
-   fetchData = (id) => apiUtils.getInventoryById(id).then((r) => r.data);
+   fetchData = (id) => inventoryService.getById(id);
    fetchErrorMessage = ERROR_MESSAGES.NOT_FOUND_ITEM;
    setData = (item) => ({ item });
 

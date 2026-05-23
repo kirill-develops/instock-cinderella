@@ -1,30 +1,18 @@
 import React from "react";
 import FormPageBase from "lib/FormPageBase";
 import WarehouseForm from "components/FormComponents/WarehouseForm/WarehouseForm";
-import apiUtils from "utils/apiUtils";
 import SkeletonView from "components/SkeletonView/SkeletonView";
 import { ROUTES } from "constants/routes";
+import warehouseService from "services/warehouseService";
 
 class EditWarehouse extends FormPageBase {
    prefetchData = () => {
       const { id } = this.props.match.params;
-      return apiUtils.getWarehouseById(id).then((r) => {
-         const { name, address, city, country, contact } = r.data;
-         return {
-            name,
-            address,
-            city,
-            country,
-            contactName: contact.name,
-            position: contact.position,
-            phone: contact.phone,
-            email: contact.email,
-         };
-      });
+      return warehouseService.getById(id);
    };
 
    submitData = (payload) =>
-      apiUtils.updateWarehouse(this.props.match.params.id, payload);
+      warehouseService.update(this.props.match.params.id, payload);
    getRedirectPath = () => ROUTES.WAREHOUSES.DETAIL(this.props.match.params.id);
 
    render() {

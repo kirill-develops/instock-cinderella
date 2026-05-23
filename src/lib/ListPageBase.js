@@ -10,7 +10,8 @@ class ListPageBase extends QueryPageBase {
 
    setData = (data) => this.setDataArray(data);
 
-   toggleModal = (id, name) => {
+   toggleModal = (id, name, triggerEl = null) => {
+      this._deleteTrigger = triggerEl;
       this.setState({ toDeleteId: id, toDeleteName: name });
       document.body.style.overflow = "hidden";
    };
@@ -18,10 +19,13 @@ class ListPageBase extends QueryPageBase {
    resetDelete = () => {
       this.setState({ toDeleteId: "", toDeleteName: "" });
       document.body.style.overflow = "";
+      this._deleteTrigger?.focus();
+      this._deleteTrigger = null;
    };
 
    // subclass overrides this to call the right delete API
-   performDelete = (id) => Promise.reject("performDelete not implemented");
+   performDelete = (id) =>
+      Promise.reject(new Error("performDelete not implemented"));
 
    handleConfirm = (id) => {
       this.performDelete(id)

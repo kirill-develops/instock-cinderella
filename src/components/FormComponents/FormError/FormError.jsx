@@ -2,10 +2,11 @@ import React from "react";
 import errorIcon from "assets/icons/error-24px.svg";
 import "./FormError.scss";
 
-const FormError = ({ isValid, errorMessage }) =>
+const FormError = ({ isValid, errorMessage, name }) =>
    isValid === false && (
       <div
          className="form-error"
+         id={`${name}-error`}
          role="alert"
          aria-live="polite"
       >

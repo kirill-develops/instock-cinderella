@@ -25,11 +25,14 @@ const FormField = ({
          autoComplete="off"
          value={value}
          onChange={onChange}
+         aria-invalid={isValid === false}
+         aria-describedby={isValid === false ? `${name}-error` : undefined}
          className={`form-field__field${isValid === false ? " form-field__field--error" : ""}`}
          {...rest}
       />
       {isValid === false && (
          <FormError
+            name={name}
             isValid={isValid}
             errorMessage={errorMessage}
          />

@@ -74,6 +74,7 @@ const InventoryForm = ({
                      }`}
                   />
                   <FormError
+                     name={"description"}
                      isValid={error.description}
                      errorMessage={VALIDATION_MESSAGES.MIN_LENGTH(10)}
                   />
@@ -107,6 +108,7 @@ const InventoryForm = ({
                      ))}
                   </select>
                   <FormError
+                     name={"category"}
                      isValid={error.category}
                      errorMessage={VALIDATION_MESSAGES.REQUIRED}
                   />
@@ -148,6 +150,7 @@ const InventoryForm = ({
                      })}
                   </div>
                   <FormError
+                     name={"status"}
                      isValid={error.status}
                      errorMessage={VALIDATION_MESSAGES.REQUIRED}
                   />
@@ -194,6 +197,7 @@ const InventoryForm = ({
                      ))}
                   </select>
                   <FormError
+                     name={"warehouseName"}
                      isValid={error.warehouseName}
                      errorMessage={VALIDATION_MESSAGES.REQUIRED}
                   />

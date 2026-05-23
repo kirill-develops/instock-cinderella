@@ -41,7 +41,7 @@ const ListRow = ({
          >
             <button
                type="button"
-               onClick={() => onDelete(id, deleteName)}
+               onClick={(e) => onDelete(id, deleteName, e.currentTarget)}
                className="list-row__delete-btn"
                aria-label={`Delete ${deleteName}`}
             >

@@ -1,6 +1,6 @@
 import { Children } from "react";
 
-export default function Table({ headers, rows, skeleton, isLoading }) {
+export default function Table({ headers, rows, skeleton, isLoading = false }) {
    const rowCount = isLoading ? -1 : Children.count(rows) + 1;
 
    return (

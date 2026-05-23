@@ -7,7 +7,6 @@ import SkeletonTable from "components/SkeletonTable/SkeletonTable";
 import ListPageHeader from "components/ListPageHeader/ListPageHeader";
 import PageError from "components/PageError/PageError";
 import Table from "components/Table/Table";
-import "styles/Pages.scss";
 import { WAREHOUSE_HEADERS } from "constants/warehouse";
 import { ROUTES } from "constants/routes";
 import warehouseService from "services/warehouseService";

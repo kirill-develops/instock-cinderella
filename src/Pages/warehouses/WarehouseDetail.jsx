@@ -18,7 +18,6 @@ class WarehousePage extends ListPageBase {
    constructor(props) {
       super(props);
       this.state = {
-         isLoading: true,
          warehouse: null,
          toDeleteId: "",
          toDeleteName: "",
@@ -52,56 +51,43 @@ class WarehousePage extends ListPageBase {
       return (
          <>
             <PageHeader
-               title={warehouse?.name}
+               title={warehouse.name}
                onBack={this.handleBack}
                editRoute={ROUTES.WAREHOUSES.EDIT(warehouse.id)}
             />
             <PageError apiError={apiError} />
-            <div className="warehouse-page__info-panel">
-               <div className="warehouse-page__info-body">
-                  <div className="warehouse-page__address">
-                     <div className="warehouse-page__info-group warehouse-page__info-group--mobile">
-                        <h4 className="warehouse-page__info-label">
-                           WAREHOUSE ADDRESS:
-                        </h4>
-                        <p className="warehouse-page__info-value">{`${warehouse.address}, ${warehouse.city}, ${warehouse.country}`}</p>
-                     </div>
-                     <div className="warehouse-page__info-group warehouse-page__info-group--tablet">
-                        <h4 className="warehouse-page__info-label">
-                           WAREHOUSE ADDRESS:
-                        </h4>
-                        <p className="warehouse-page__info-value">{`${warehouse.address},`}</p>
-                        <p className="warehouse-page__info-value">{`${warehouse.city}, ${warehouse.country}`}</p>
-                     </div>
+            <div className="warehouse-page__info">
+               <div className="warehouse-page__col">
+                  <h4 className="warehouse-page__label">WAREHOUSE ADDRESS:</h4>
+                  <p className="warehouse-page__value">
+                     {`${warehouse.address}, `}
+                     <span className="warehouse-page__value--break">{`${warehouse.city}, ${warehouse.country}`}</span>
+                  </p>
+               </div>
+               <div className="warehouse-page__group">
+                  <div className="warehouse-page__col">
+                     <h4 className="warehouse-page__label">CONTACT NAME:</h4>
+                     <p className="warehouse-page__value">
+                        {warehouse.contact.name}
+                     </p>
+                     <p className="warehouse-page__value">
+                        {warehouse.contact.position}
+                     </p>
                   </div>
-                  <div className="warehouse-page__contact">
-                     <div className="warehouse-page__info-group">
-                        <h4 className="warehouse-page__info-label">
-                           CONTACT NAME:
-                        </h4>
-                        <p className="warehouse-page__info-value">
-                           {warehouse.contact.name}
-                        </p>
-                        <p className="warehouse-page__info-value">
-                           {warehouse.contact.position}
-                        </p>
-                     </div>
-                     <div className="warehouse-page__info-group warehouse-page__info-group--padded">
-                        <h4 className="warehouse-page__info-label">
-                           CONTACT INFORMATION:
-                        </h4>
-                        <p className="warehouse-page__info-value">
-                           {warehouse.contact.phone}
-                        </p>
-                        <p className="warehouse-page__info-value">
-                           {warehouse.contact.email}
-                        </p>
-                     </div>
+                  <div className="warehouse-page__col">
+                     <h4 className="warehouse-page__label">
+                        CONTACT INFORMATION:
+                     </h4>
+                     <p className="warehouse-page__value">
+                        {warehouse.contact.phone}
+                     </p>
+                     <p className="warehouse-page__value">
+                        {warehouse.contact.email}
+                     </p>
                   </div>
                </div>
             </div>
             <Table
-               isLoading={isLoading}
                headers={
                   <TableHeaders
                      headers={WAREHOUSE_INVENTORY_HEADERS}
@@ -116,7 +102,7 @@ class WarehousePage extends ListPageBase {
                      flexWeights={[1, 1, 1, 1, 0.5]}
                   />
                }
-               rows={warehouse?.inventory.map((item) => (
+               rows={warehouse.inventory.map((item) => (
                   <InventoryListItem
                      key={item.id}
                      itemObj={item}

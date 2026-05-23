@@ -7,6 +7,7 @@ import PageError from "components/PageError/PageError";
 import { ROUTES } from "constants/routes";
 import { ERROR_MESSAGES } from "constants/messages";
 import inventoryService from "services/inventoryService";
+import { INVENTORY_STATUS } from "constants/inventory";
 
 class InventoryItemPage extends QueryPageBase {
    constructor(props) {
@@ -39,6 +40,8 @@ class InventoryItemPage extends QueryPageBase {
          apiError,
       } = this.state;
 
+      const isOutOfStock = status === INVENTORY_STATUS.OUT_OF_STOCK;
+
       return (
          <>
             <PageHeader
@@ -49,32 +52,33 @@ class InventoryItemPage extends QueryPageBase {
             <PageError apiError={apiError} />
             <div className="item-details__block">
                <div className="item-details__highlights">
-                  <div className="item-details__label--description">
-                     ITEM DESCRIPTION:
-                     <h3 className="item-details__info">{description} </h3>
+                  <div className="item-details__field">
+                     <h4 className="item-details__label">ITEM DESCRIPTION:</h4>
+                     <p className="item-details__value">{description}</p>
                   </div>
-                  <div className="item-details__label--category">
-                     CATEGORY:
-                     <h3 className="item-details__info">{category}</h3>
+                  <div className="item-details__field">
+                     <h4 className="item-details__label">CATEGORY:</h4>
+                     <p className="item-details__value">{category}</p>
                   </div>
                </div>
                <div className="item-details__more-info">
-                  <div className="item-details__label--status">
-                     STATUS:
-                     <h3
-                        className={`item-details__info 
-            ${status.toLowerCase() === "out of stock" ? "item-details__info--out-stock" : "item-details__info--in-stock"}`}
+                  <div className="item-details__field">
+                     <h4 className="item-details__label">STATUS:</h4>
+                     <span
+                        className={`item-details__status-tag item-details__status-tag--${
+                           isOutOfStock ? "out-stock" : "in-stock"
+                        }`}
                      >
-                        {status.toUpperCase()}
-                     </h3>
+                        {status}
+                     </span>
                   </div>
-                  <div className="item-details__label--qty">
-                     QUANTITY:
-                     <h3 className="item-details__info">{quantity}</h3>
+                  <div className="item-details__field">
+                     <h4 className="item-details__label">QUANTITY:</h4>
+                     <p className="item-details__value">{quantity}</p>
                   </div>
-                  <div className="item-details__label--warehouse">
-                     WAREHOUSE:
-                     <h3 className="item-details__info">{warehouseName}</h3>
+                  <div className="item-details__field">
+                     <h4 className="item-details__label">WAREHOUSE:</h4>
+                     <p className="item-details__value">{warehouseName}</p>
                   </div>
                </div>
             </div>

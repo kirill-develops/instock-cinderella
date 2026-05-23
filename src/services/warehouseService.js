@@ -11,6 +11,13 @@ const normalizeWarehouse = (raw) => ({
    position: raw.contact?.position ?? raw.position ?? "",
    phone: raw.contact?.phone ?? raw.phone ?? "",
    email: raw.contact?.email ?? raw.email ?? "",
+   contact: {
+      name: raw.contact?.name ?? raw.contactName ?? "",
+      position: raw.contact?.position ?? raw.position ?? "",
+      phone: raw.contact?.phone ?? raw.phone ?? "",
+      email: raw.contact?.email ?? raw.email ?? "",
+   },
+   inventory: raw.inventory ?? [],
 });
 
 const warehouseService = {

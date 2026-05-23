@@ -1,11 +1,12 @@
+import { ERROR_MESSAGES } from "constants/messages";
+
 export const getRequestErrorMessage = (
    error,
    fallbackMessage = "Something went wrong. Please try again.",
 ) => {
+   if (error?.response?.status === 404) return ERROR_MESSAGES.NOT_FOUND_ITEM;
    if (
-      error &&
-      error.response &&
-      error.response.data &&
+      error?.response?.data &&
       typeof error.response.data.message === "string"
    ) {
       return error.response.data.message;

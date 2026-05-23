@@ -6,6 +6,7 @@ import "styles/Pages.scss";
 import SkeletonView from "components/SkeletonView/SkeletonView";
 import PageError from "components/PageError/PageError";
 import { ROUTES } from "constants/routes";
+import { ERROR_MESSAGES } from "constants/messages";
 
 class InventoryItemPage extends QueryPageBase {
    constructor(props) {
@@ -18,22 +19,12 @@ class InventoryItemPage extends QueryPageBase {
    }
 
    fetchData = (id) => apiUtils.getInventoryById(id).then((r) => r.data);
+   fetchErrorMessage = ERROR_MESSAGES.NOT_FOUND_ITEM;
    setData = (item) => ({ item });
 
    render() {
       if (this.state.isLoading) return <SkeletonView variant="detail" />;
-
-      if (!this.state.item) {
-         return (
-            <>
-               <PageHeader
-                  title={"Error"}
-                  onBack={() => this.props.history.goBack()}
-               />
-               <PageError apiError={this.state.apiError || "Item not found."} />
-            </>
-         );
-      }
+      if (!this.state.item) return this.renderError();
 
       const {
          item: {
@@ -52,7 +43,7 @@ class InventoryItemPage extends QueryPageBase {
          <>
             <PageHeader
                title={itemName}
-               onBack={() => this.props.history.goBack()}
+               onBack={this.handleBack}
                editRoute={ROUTES.INVENTORY.EDIT(id)}
             />
             <PageError apiError={apiError} />

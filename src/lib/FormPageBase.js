@@ -1,3 +1,4 @@
+import { ERROR_MESSAGES } from "constants/messages";
 import { Component } from "react";
 import {
    getRequestErrorMessage,
@@ -22,7 +23,10 @@ class FormPageBase extends Component {
    prefetchData = () => Promise.resolve(null);
    buildPayload = (state) => state;
    isFormValid = () => Object.values(this.getFieldValidity()).every(Boolean);
-   submitData = () => Promise.reject(new Error("submitData not implemented"));
+   submitData = () =>
+      Promise.reject(
+         new Error("[FormPageBase] submitData must be implemented by subclass"),
+      );
    getRedirectPath = () => "/";
 
    // Subclass overrides — return a { fieldName: bool } map
@@ -45,7 +49,7 @@ class FormPageBase extends Component {
          .then((patch) => {
             if (patch) this.setState({ ...patch });
          })
-         .catch((err) => this.handleApiError(err, "Unable to load data."))
+         .catch((err) => this.handleApiError(err, ERROR_MESSAGES.LOAD))
          .finally(() => this.setState({ isLoading: false }));
    }
 
@@ -74,7 +78,7 @@ class FormPageBase extends Component {
                this.setState({ formErrors: fieldErrors });
             } else {
                // 404, 500, network error — show banner message
-               this.handleApiError(err, "Unable to submit form.");
+               this.handleApiError(err, ERROR_MESSAGES.SUBMIT);
             }
          })
          .finally(() => this.setState({ isSubmitting: false }));

@@ -1,3 +1,6 @@
+import PageError from "components/PageError/PageError";
+import PageHeader from "components/PageHeader/PageHeader";
+import { ERROR_MESSAGES } from "constants/messages";
 import { Component } from "react";
 import { getRequestErrorMessage } from "utils/requestUtils";
 
@@ -15,24 +18,37 @@ class QueryPageBase extends Component {
       if (prevId !== currentId) this.loadData();
    }
 
+   handleBack = () => this.props.history.goBack();
+
    loadData = () => {
       const { id } = this.props.match.params;
       this.setState({ isLoading: true, apiError: "" });
 
       this.fetchData(id)
          .then((data) => {
-            this.setState({ ...this.setData(data), isLoading: false });
+            this.setState({ ...this.setData(data) });
          })
          .catch((err) => {
+            const is404 = err?.response?.status === 404;
+
             this.setState({
-               apiError: getRequestErrorMessage(
-                  err,
-                  "Error fetching data. Please try again.",
-               ),
-               isLoading: false,
+               apiError: is404
+                  ? this.fetchErrorMessage
+                  : getRequestErrorMessage(err, ERROR_MESSAGES.FETCH),
             });
-         });
+         })
+         .finally(this.setState({ isLoading: false }));
    };
+
+   renderError = () => (
+      <>
+         <PageHeader
+            title={"Error"}
+            onBack={this.handleBack}
+         />
+         <PageError apiError={this.state.apiError} />
+      </>
+   );
 }
 
 export default QueryPageBase;

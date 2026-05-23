@@ -1,5 +1,6 @@
 import { getRequestErrorMessage } from "utils/requestUtils";
 import QueryPageBase from "./QueryPageBase";
+import { ERROR_MESSAGES } from "constants/messages";
 
 class ListPageBase extends QueryPageBase {
    // subclasses implement these:
@@ -25,7 +26,11 @@ class ListPageBase extends QueryPageBase {
 
    // subclass overrides this to call the right delete API
    performDelete = (id) =>
-      Promise.reject(new Error("performDelete not implemented"));
+      Promise.reject(
+         new Error(
+            "[ListPageBase] performDelete must be implemented by subclass",
+         ),
+      );
 
    handleConfirm = (id) => {
       this.performDelete(id)
@@ -35,10 +40,7 @@ class ListPageBase extends QueryPageBase {
          })
          .catch((err) => {
             this.setState({
-               apiError: getRequestErrorMessage(
-                  err,
-                  "Error deleting item. Please try again.",
-               ),
+               apiError: getRequestErrorMessage(err, ERROR_MESSAGES.DELETE),
             });
             this.resetDelete();
          });

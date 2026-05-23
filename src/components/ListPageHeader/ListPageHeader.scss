@@ -1,6 +1,4 @@
-@use "../../styles/partials/" as *;
-
-$search-icon-path: "../../assets/icons/search-24px.svg";
+@use "styles/partials/" as *;
 
 .list-header {
    @include padding-horizontal-outer;

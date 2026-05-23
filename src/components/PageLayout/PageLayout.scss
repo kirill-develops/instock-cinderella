@@ -1,4 +1,4 @@
-@use "../../styles/partials/" as *;
+@use "styles/partials/" as *;
 
 .page-layout {
    @include padding-horizontal-outer;

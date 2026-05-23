@@ -1,9 +1,9 @@
 import React from "react";
 import "./InventoryForm.scss";
-import PageHeader from "../../PageHeader/PageHeader";
-import PageError from "../../PageError/PageError";
-import FormField from "../FormField/FormField";
-import FormError from "../FormError/FormError";
+import PageHeader from "components/PageHeader/PageHeader";
+import PageError from "components/PageError/PageError";
+import FormField from "components/FormComponents/FormField/FormField";
+import FormError from "components/FormComponents/FormError/FormError";
 
 const CATEGORIES = ["Health", "Gear", "Accessories", "Apparel", "Electronics"];
 const STATUS_OPTIONS = ["In Stock", "Out of Stock"];
@@ -14,6 +14,7 @@ const InventoryForm = ({
    title,
    submitLabel,
    apiError,
+   isSubmitting,
    formErrors,
    itemName,
    description,
@@ -26,13 +27,11 @@ const InventoryForm = ({
    onSubmit,
    onChange,
    onBack,
+   variant = "add",
 }) => {
    const error = formErrors ?? {};
 
-   const ctaLabelClassName =
-      submitLabel !== "Save"
-         ? "inventory-form__save-button inventory-form__save-button-add"
-         : "inventory-form__save-button";
+   const ctaLabelClassName = `inventory-form__save-button${variant === "add" ? " inventory-form__save-button-add" : ""}`;
 
    return (
       <>
@@ -209,9 +208,11 @@ const InventoryForm = ({
                </button>
                <button
                   type="submit"
+                  disabled={isSubmitting}
+                  aria-disabled={isSubmitting}
                   className={ctaLabelClassName}
                >
-                  {submitLabel}
+                  {isSubmitting ? "Saving..." : submitLabel}
                </button>
             </div>
          </form>

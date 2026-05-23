@@ -1,10 +1,10 @@
 import React from "react";
-import apiUtils from "../utils/apiUtils";
-import QueryPageBase from "../utils/QueryPageBase";
-import PageHeader from "../components/PageHeader/PageHeader";
-import "../styles/Pages.scss";
-import SkeletonView from "../components/SkeletonView/SkeletonView";
-import PageError from "../components/PageError/PageError";
+import apiUtils from "utils/apiUtils";
+import QueryPageBase from "lib/QueryPageBase";
+import PageHeader from "components/PageHeader/PageHeader";
+import "styles/Pages.scss";
+import SkeletonView from "components/SkeletonView/SkeletonView";
+import PageError from "components/PageError/PageError";
 
 class InventoryItemPage extends QueryPageBase {
    constructor(props) {

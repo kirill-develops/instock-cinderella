@@ -1,22 +1,15 @@
 import React from "react";
-import apiUtils from "../utils/apiUtils";
-import ListPageBase from "../utils/ListPageBase";
-import TableHeaders from "../components/TableHeaders/TableHeaders";
-import WarehouseListItem from "../components/ListRow/WarehouseListItem";
-import DeleteModal from "../components/DeleteModal/DeleteModal";
-import SkeletonTable from "../components/SkeletonTable/SkeletonTable";
-import ListPageHeader from "../components/ListPageHeader/ListPageHeader";
-import PageError from "../components/PageError/PageError";
-import Table from "../components/Table/Table";
-import "../styles/Pages.scss";
-
-const WAREHOUSE_HEADERS = [
-   { name: "WAREHOUSE", flex: 0.8, key: "name" },
-   { name: "ADDRESS", flex: 1, key: "address" },
-   { name: "CONTACT NAME", flex: 0.9, key: "contact.name" },
-   { name: "CONTACT INFORMATION", flex: 1.1, key: "contact.email" },
-   { name: "ACTIONS", flex: 0.5, key: "actions" },
-];
+import apiUtils from "utils/apiUtils";
+import ListPageBase from "lib/ListPageBase";
+import TableHeaders from "components/TableHeaders/TableHeaders";
+import WarehouseListItem from "components/ListRow/WarehouseListItem";
+import DeleteModal from "components/DeleteModal/DeleteModal";
+import SkeletonTable from "components/SkeletonTable/SkeletonTable";
+import ListPageHeader from "components/ListPageHeader/ListPageHeader";
+import PageError from "components/PageError/PageError";
+import Table from "components/Table/Table";
+import "styles/Pages.scss";
+import { WAREHOUSE_HEADERS } from "utils/constants";
 
 class Warehouses extends ListPageBase {
    constructor(props) {

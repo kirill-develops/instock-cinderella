@@ -1,5 +1,5 @@
 import React from "react";
-import SortIco from "../../assets/icons/sort-24px.svg";
+import SortIco from "assets/icons/sort-24px.svg";
 import "./TableHeaders.scss";
 
 const TableHeaders = ({ headers, handleSort, sortConfig }) => {

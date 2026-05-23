@@ -1,23 +1,15 @@
 import React from "react";
-import apiUtils from "../utils/apiUtils";
-import ListPageBase from "../utils/ListPageBase";
-import TableHeaders from "../components/TableHeaders/TableHeaders";
-import InventoryListItem from "../components/ListRow/InventoryListItem";
-import DeleteModal from "../components/DeleteModal/DeleteModal";
-import SkeletonTable from "../components/SkeletonTable/SkeletonTable";
-import ListPageHeader from "../components/ListPageHeader/ListPageHeader";
-import PageError from "../components/PageError/PageError";
-import "../styles/Pages.scss";
-import Table from "../components/Table/Table";
-
-const INVENTORY_HEADERS = [
-   { name: "INVENTORY ITEM", flex: 1, key: "itemName" },
-   { name: "CATEGORY", flex: 0.8, key: "category" },
-   { name: "STATUS", flex: 0.9, key: "status" },
-   { name: "QTY", flex: 0.6, key: "quantity" },
-   { name: "WAREHOUSE", flex: 0.8, key: "warehouseName" },
-   { name: "ACTIONS", flex: 0.5, key: "actions" },
-];
+import apiUtils from "utils/apiUtils";
+import ListPageBase from "lib/ListPageBase";
+import TableHeaders from "components/TableHeaders/TableHeaders";
+import InventoryListItem from "components/ListRow/InventoryListItem";
+import DeleteModal from "components/DeleteModal/DeleteModal";
+import SkeletonTable from "components/SkeletonTable/SkeletonTable";
+import ListPageHeader from "components/ListPageHeader/ListPageHeader";
+import PageError from "components/PageError/PageError";
+import "styles/Pages.scss";
+import Table from "components/Table/Table";
+import { INVENTORY_HEADERS } from "utils/constants";
 
 class Inventory extends ListPageBase {
    constructor(props) {

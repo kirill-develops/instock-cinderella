@@ -1,17 +1,17 @@
 import { BrowserRouter, Switch, Route, Redirect } from "react-router-dom";
 
-import Nav from "./components/Nav/Nav";
-import WarehouseAdd from "./Pages/WarehouseAdd";
-import WarehouseEdit from "./Pages/WarehouseEdit";
-import WarehouseDetail from "./Pages/WarehouseDetail";
-import WarehouseList from "./Pages/WarehouseList";
-import InventoryAdd from "./Pages/InventoryAdd";
-import InventoryEdit from "./Pages/InventoryEdit";
-import InventoryDetail from "./Pages/InventoryDetail";
-import InventoryList from "./Pages/InventoryList";
-import Footer from "./components/Footer/Footer";
-import "./styles/App.scss";
-import PageLayout from "./components/PageLayout/PageLayout";
+import Nav from "components/Nav/Nav";
+import WarehouseAdd from "Pages/warehouses/WarehouseAdd";
+import WarehouseEdit from "Pages/warehouses/WarehouseEdit";
+import WarehouseDetail from "Pages/warehouses/WarehouseDetail";
+import WarehouseList from "Pages/warehouses/WarehouseList";
+import InventoryAdd from "Pages/inventory/InventoryAdd";
+import InventoryEdit from "Pages/inventory/InventoryEdit";
+import InventoryDetail from "Pages/inventory/InventoryDetail";
+import InventoryList from "Pages/inventory/InventoryList";
+import Footer from "components/Footer/Footer";
+import "styles/App.scss";
+import PageLayout from "components/PageLayout/PageLayout";
 
 const App = () => {
    return (

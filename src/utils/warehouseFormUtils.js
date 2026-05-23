@@ -1,33 +1,23 @@
 import validator from "validator";
-import { hasMinLength, hasRequiredFields, isBlank } from "./formUtils";
+import { hasMinLength, isBlank } from "./formUtils";
 
-export const WAREHOUSE_REQUIRED_FIELDS = [
-   "name",
-   "address",
-   "city",
-   "country",
-   "contactName",
-   "position",
-   "phone",
-   "email",
-];
+const getWarehouseFields = (source) => ({
+   name: source.name,
+   address: source.address,
+   city: source.city,
+   country: source.country,
+   contactName: source.contactName,
+   position: source.position,
+   phone: source.phone,
+   email: source.email,
+});
 
-export const getWarehousePayload = (source) => {
-   return {
-      name: source.name,
-      address: source.address,
-      city: source.city,
-      country: source.country,
-      contactName: source.contactName,
-      position: source.position,
-      phone: source.phone,
-      email: source.email,
-   };
-};
+export const getWarehousePayload = (source) => getWarehouseFields(source);
+
+const normalizePhone = (phone) => String(phone).replace(/[\s\-().+]/g, "");
 
 export const getWarehouseFieldValidity = (source) => {
-   const values = getWarehousePayload(source);
-   const normalizePhone = (phone) => String(phone).replace(/[\s\-().+]/g, "");
+   const values = getWarehouseFields(source);
 
    return {
       name: hasMinLength(values.name, 3),
@@ -41,19 +31,4 @@ export const getWarehouseFieldValidity = (source) => {
          validator.isMobilePhone(normalizePhone(values.phone)),
       email: !isBlank(values.email) && validator.isEmail(String(values.email)),
    };
-};
-
-export const isWarehouseFormValid = (source) => {
-   const values = getWarehousePayload(source);
-   const fieldsAreComplete = hasRequiredFields(
-      values,
-      WAREHOUSE_REQUIRED_FIELDS,
-   );
-
-   if (!fieldsAreComplete) {
-      return false;
-   }
-
-   const fieldValidity = getWarehouseFieldValidity(values);
-   return Object.values(fieldValidity).every(Boolean);
 };

@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from "react";
 import ReactDOM from "react-dom";
-import closeIco from "../../assets/icons/close-24px.svg";
+import closeIco from "assets/icons/close-24px.svg";
 import "./DeleteModal.scss";
 
 const DeleteModal = ({

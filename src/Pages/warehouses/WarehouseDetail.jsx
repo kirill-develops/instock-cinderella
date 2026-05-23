@@ -1,38 +1,16 @@
 import React from "react";
-import apiUtils from "../utils/apiUtils";
-import TableHeaders from "../components/TableHeaders/TableHeaders";
-import InventoryListItem from "../components/ListRow/InventoryListItem";
-import DeleteModal from "../components/DeleteModal/DeleteModal";
-import SkeletonTable from "../components/SkeletonTable/SkeletonTable";
-import ListPageBase from "../utils/ListPageBase";
-import PageHeader from "../components/PageHeader/PageHeader";
-import PageError from "../components/PageError/PageError";
-import "../styles/Pages.scss";
-import Table from "../components/Table/Table";
+import apiUtils from "utils/apiUtils";
+import TableHeaders from "components/TableHeaders/TableHeaders";
+import InventoryListItem from "components/ListRow/InventoryListItem";
+import DeleteModal from "components/DeleteModal/DeleteModal";
+import SkeletonTable from "components/SkeletonTable/SkeletonTable";
+import ListPageBase from "lib/ListPageBase";
+import PageHeader from "components/PageHeader/PageHeader";
+import PageError from "components/PageError/PageError";
+import "styles/Pages.scss";
+import Table from "components/Table/Table";
+import { WAREHOUSE_INVENTORY_HEADERS } from "utils/constants";
 
-const WAREHOUSE_PAGE_HEADERS = [
-   {
-      name: "INVENTORY ITEM",
-      flex: 1,
-      key: "itemName",
-   },
-   {
-      name: "CATEGORY",
-      flex: 0.8,
-      key: "category",
-   },
-   {
-      name: "STATUS",
-      flex: 0.9,
-      key: "status",
-   },
-   {
-      name: "QUANTITY",
-      flex: 0.6,
-      key: "quantity",
-   },
-   { name: "ACTIONS", flex: 0.5, key: "actions" },
-];
 class WarehousePage extends ListPageBase {
    constructor(props) {
       super(props);
@@ -121,7 +99,7 @@ class WarehousePage extends ListPageBase {
                isLoading={isLoading}
                headers={
                   <TableHeaders
-                     headers={WAREHOUSE_PAGE_HEADERS}
+                     headers={WAREHOUSE_INVENTORY_HEADERS}
                      handleSort={this.handleSort}
                      sortConfig={sortConfig}
                   />

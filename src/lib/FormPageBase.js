@@ -1,22 +1,28 @@
 import { Component } from "react";
-import { getRequestErrorMessage, getServerFieldErrors } from "./requestUtils";
+import {
+   getRequestErrorMessage,
+   getServerFieldErrors,
+} from "utils/requestUtils";
 
 class FormPageBase extends Component {
    constructor(props) {
       super(props);
       this.state = {
          ...this.getInitialFields(),
-         loading: true,
+         isLoading: true,
+         isSubmitting: false,
          formErrors: null,
          apiError: "",
       };
    }
 
+   handleBack = () => this.props.history.goBack();
+
    getInitialFields = () => ({});
    prefetchData = () => Promise.resolve(null);
    buildPayload = (state) => state;
    isFormValid = () => Object.values(this.getFieldValidity()).every(Boolean);
-   submitData = () => Promise.reject("submitData not implemented");
+   submitData = () => Promise.reject(new Error("submitData not implemented"));
    getRedirectPath = () => "/";
 
    // Subclass overrides — return a { fieldName: bool } map
@@ -37,10 +43,10 @@ class FormPageBase extends Component {
    componentDidMount() {
       this.prefetchData()
          .then((patch) => {
-            if (patch) this.setState({ ...patch, apiError: "" });
+            if (patch) this.setState({ ...patch });
          })
          .catch((err) => this.handleApiError(err, "Unable to load data."))
-         .finally(() => this.setState({ loading: false }));
+         .finally(() => this.setState({ isLoading: false }));
    }
 
    submitHandler = (event) => {
@@ -48,12 +54,13 @@ class FormPageBase extends Component {
       this.setState({ apiError: "" });
 
       const validity = this.getFieldValidity();
-      const allValid = Object.values(validity).every(Boolean);
 
-      if (!allValid) {
+      if (!this.isFormValid()) {
          this.setState({ formErrors: validity });
          return;
       }
+
+      this.setState({ apiError: "", isSubmitting: true });
 
       const payload = this.buildPayload(this.state);
 
@@ -69,7 +76,8 @@ class FormPageBase extends Component {
                // 404, 500, network error — show banner message
                this.handleApiError(err, "Unable to submit form.");
             }
-         });
+         })
+         .finally(() => this.setState({ isSubmitting: false }));
    };
 }
 

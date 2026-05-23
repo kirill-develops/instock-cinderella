@@ -1,4 +1,4 @@
-import { getRequestErrorMessage } from "./requestUtils";
+import { getRequestErrorMessage } from "utils/requestUtils";
 import QueryPageBase from "./QueryPageBase";
 
 class ListPageBase extends QueryPageBase {

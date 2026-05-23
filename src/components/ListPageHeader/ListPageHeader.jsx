@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
 import "./ListPageHeader.scss";
-import SearchIco from "../../assets/icons/search-24px.svg";
+import SearchIco from "assets/icons/search-24px.svg";
 
 const ListPageHeader = ({
    title,

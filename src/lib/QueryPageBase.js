@@ -1,6 +1,5 @@
-// src/utils/QueryPageBase.js
 import { Component } from "react";
-import { getRequestErrorMessage } from "./requestUtils";
+import { getRequestErrorMessage } from "utils/requestUtils";
 
 class QueryPageBase extends Component {
    // subclass implements:

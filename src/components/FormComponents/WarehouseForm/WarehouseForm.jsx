@@ -1,67 +1,15 @@
 import React from "react";
 import "./WarehouseForm.scss";
-import PageHeader from "../../PageHeader/PageHeader";
-import PageError from "../../PageError/PageError";
-import FormField from "../FormField/FormField";
-
-const WAREHOUSE_FIELDS = [
-   {
-      label: "Warehouse Name",
-      name: "name",
-      type: "text",
-      error: "This field is required",
-   },
-   {
-      label: "Street Address",
-      name: "address",
-      type: "text",
-      error: "This field is required",
-   },
-   {
-      label: "City",
-      name: "city",
-      type: "text",
-      error: "This field is required",
-   },
-   {
-      label: "Country",
-      name: "country",
-      type: "text",
-      error: "This field is required",
-   },
-];
-
-const CONTACT_FIELDS = [
-   {
-      label: "Contact Name",
-      name: "contactName",
-      type: "text",
-      error: "This field is required",
-   },
-   {
-      label: "Position",
-      name: "position",
-      type: "text",
-      error: "This field is required",
-   },
-   {
-      label: "Phone Number",
-      name: "phone",
-      type: "tel",
-      error: "Please enter a valid phone number",
-   },
-   {
-      label: "Email",
-      name: "email",
-      type: "email",
-      error: "Please enter a valid email address",
-   },
-];
+import PageHeader from "components/PageHeader/PageHeader";
+import PageError from "components/PageError/PageError";
+import FormField from "components/FormComponents/FormField/FormField";
+import { CONTACT_FIELDS, WAREHOUSE_FIELDS } from "utils/constants";
 
 const WarehouseForm = ({
    title,
    submitLabel = "Save",
    apiError,
+   isSubmitting,
    formErrors,
    name,
    address,
@@ -74,6 +22,7 @@ const WarehouseForm = ({
    onSubmit,
    onChange,
    onBack,
+   variant = "add",
 }) => {
    const errors = formErrors ?? {};
 
@@ -102,10 +51,7 @@ const WarehouseForm = ({
          />
       ));
 
-   const ctaLabelClassName =
-      submitLabel !== "Save"
-         ? "warehouse-form__save-button warehouse-form__save-button-add"
-         : "warehouse-form__save-button";
+   const ctaLabelClassName = `warehouse-form__save-button${variant === "add" ? " warehouse-form__save-button-add" : ""}`;
 
    return (
       <>
@@ -140,9 +86,11 @@ const WarehouseForm = ({
                </button>
                <button
                   type="submit"
+                  disabled={isSubmitting}
+                  aria-disabled={isSubmitting}
                   className={ctaLabelClassName}
                >
-                  {submitLabel}
+                  {isSubmitting ? "Saving..." : submitLabel}
                </button>
             </div>
          </form>

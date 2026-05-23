@@ -62,19 +62,21 @@ class InventoryItemPage extends QueryPageBase {
                   </div>
                </div>
                <div className="item-details__more-info">
-                  <div className="item-details__field">
-                     <h4 className="item-details__label">STATUS:</h4>
-                     <span
-                        className={`item-details__status-tag item-details__status-tag--${
-                           isOutOfStock ? "out-stock" : "in-stock"
-                        }`}
-                     >
-                        {status}
-                     </span>
-                  </div>
-                  <div className="item-details__field">
-                     <h4 className="item-details__label">QUANTITY:</h4>
-                     <p className="item-details__value">{quantity}</p>
+                  <div className="item-details__status-qty">
+                     <div className="item-details__field">
+                        <h4 className="item-details__label">STATUS:</h4>
+                        <span
+                           className={`item-details__status-tag item-details__status-tag--${
+                              isOutOfStock ? "out-stock" : "in-stock"
+                           }`}
+                        >
+                           {status}
+                        </span>
+                     </div>
+                     <div className="item-details__field">
+                        <h4 className="item-details__label">QUANTITY:</h4>
+                        <p className="item-details__value">{quantity}</p>
+                     </div>
                   </div>
                   <div className="item-details__field">
                      <h4 className="item-details__label">WAREHOUSE:</h4>

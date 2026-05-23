@@ -8,6 +8,7 @@ import {
    INVENTORY_CATEGORIES,
    INVENTORY_STATUS_OPTIONS,
 } from "constants/inventory";
+import { VALIDATION_MESSAGES } from "constants/messages";
 
 const slugify = (str) => str.toLowerCase().replace(/\s+/g, "-");
 
@@ -55,7 +56,7 @@ const InventoryForm = ({
                   value={itemName}
                   onChange={onChange}
                   isValid={error.itemName}
-                  errorMessage="This field is required"
+                  errorMessage={VALIDATION_MESSAGES.REQUIRED}
                />
 
                <div className="inventory-form__field">
@@ -74,7 +75,7 @@ const InventoryForm = ({
                   />
                   <FormError
                      isValid={error.description}
-                     errorMessage="Minimum 10 characters required"
+                     errorMessage={VALIDATION_MESSAGES.MIN_LENGTH(10)}
                   />
                </div>
 
@@ -107,7 +108,7 @@ const InventoryForm = ({
                   </select>
                   <FormError
                      isValid={error.category}
-                     errorMessage="This field is required"
+                     errorMessage={VALIDATION_MESSAGES.REQUIRED}
                   />
                </div>
             </div>
@@ -148,7 +149,7 @@ const InventoryForm = ({
                   </div>
                   <FormError
                      isValid={error.status}
-                     errorMessage="This field is required"
+                     errorMessage={VALIDATION_MESSAGES.REQUIRED}
                   />
                </div>
 
@@ -160,7 +161,7 @@ const InventoryForm = ({
                      value={quantity}
                      onChange={onChange}
                      isValid={error.quantity}
-                     errorMessage="This field is required"
+                     errorMessage={VALIDATION_MESSAGES.REQUIRED}
                      min={0}
                   />
                )}
@@ -194,7 +195,7 @@ const InventoryForm = ({
                   </select>
                   <FormError
                      isValid={error.warehouseName}
-                     errorMessage="This field is required"
+                     errorMessage={VALIDATION_MESSAGES.REQUIRED}
                   />
                </div>
             </div>

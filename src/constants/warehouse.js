@@ -1,3 +1,5 @@
+import { VALIDATION_MESSAGES } from "./messages";
+
 // WarhouseDetail.jsx
 export const WAREHOUSE_INVENTORY_HEADERS = [
    {
@@ -38,25 +40,25 @@ export const WAREHOUSE_FIELDS = [
       label: "Warehouse Name",
       name: "name",
       type: "text",
-      error: "This field is required",
+      error: VALIDATION_MESSAGES.REQUIRED,
    },
    {
       label: "Street Address",
       name: "address",
       type: "text",
-      error: "This field is required",
+      error: VALIDATION_MESSAGES.REQUIRED,
    },
    {
       label: "City",
       name: "city",
       type: "text",
-      error: "This field is required",
+      error: VALIDATION_MESSAGES.REQUIRED,
    },
    {
       label: "Country",
       name: "country",
       type: "text",
-      error: "This field is required",
+      error: VALIDATION_MESSAGES.REQUIRED,
    },
 ];
 
@@ -65,24 +67,24 @@ export const CONTACT_FIELDS = [
       label: "Contact Name",
       name: "contactName",
       type: "text",
-      error: "This field is required",
+      error: VALIDATION_MESSAGES.REQUIRED,
    },
    {
       label: "Position",
       name: "position",
       type: "text",
-      error: "This field is required",
+      error: VALIDATION_MESSAGES.REQUIRED,
    },
    {
       label: "Phone Number",
       name: "phone",
       type: "tel",
-      error: "Please enter a valid phone number",
+      error: VALIDATION_MESSAGES.PHONE,
    },
    {
       label: "Email",
       name: "email",
       type: "email",
-      error: "Please enter a valid email address",
+      error: VALIDATION_MESSAGES.EMAIL,
    },
 ];

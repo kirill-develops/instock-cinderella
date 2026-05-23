@@ -3,7 +3,7 @@ import "./WarehouseForm.scss";
 import PageHeader from "components/PageHeader/PageHeader";
 import PageError from "components/PageError/PageError";
 import FormField from "components/FormComponents/FormField/FormField";
-import { CONTACT_FIELDS, WAREHOUSE_FIELDS } from "utils/constants";
+import { CONTACT_FIELDS, WAREHOUSE_FIELDS } from "constants/warehouse";
 
 const WarehouseForm = ({
    title,

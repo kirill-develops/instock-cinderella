@@ -1,3 +1,4 @@
+import { INVENTORY_STATUS } from "constants/inventory";
 import FormPageBase from "./FormPageBase";
 import {
    getInventoryFieldValidity,
@@ -25,7 +26,7 @@ class InventoryFormBase extends FormPageBase {
 
    getFieldValidity = () => getInventoryFieldValidity(this.state);
    buildPayload = (state) => getInventoryPayload(state);
-   isInStock = () => this.state.status === "In Stock";
+   isInStock = () => this.state.status === INVENTORY_STATUS.IN_STOCK;
 }
 
 export default InventoryFormBase;

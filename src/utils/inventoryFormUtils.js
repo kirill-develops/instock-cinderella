@@ -1,3 +1,4 @@
+import { INVENTORY_STATUS } from "constants/inventory";
 import { hasMinLength, isBlank } from "./formUtils";
 
 const getInventoryFormValues = (source) => {
@@ -25,7 +26,7 @@ const getQuantityForStatus = (status, quantity) => {
 };
 
 const isQuantityValidForStatus = (status, quantity) => {
-   if (status === "Out of Stock") {
+   if (status === INVENTORY_STATUS.OUT_OF_STOCK) {
       return true;
    }
 

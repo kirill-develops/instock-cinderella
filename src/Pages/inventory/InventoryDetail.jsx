@@ -5,6 +5,7 @@ import PageHeader from "components/PageHeader/PageHeader";
 import "styles/Pages.scss";
 import SkeletonView from "components/SkeletonView/SkeletonView";
 import PageError from "components/PageError/PageError";
+import { ROUTES } from "constants/routes";
 
 class InventoryItemPage extends QueryPageBase {
    constructor(props) {
@@ -52,7 +53,7 @@ class InventoryItemPage extends QueryPageBase {
             <PageHeader
                title={itemName}
                onBack={() => this.props.history.goBack()}
-               editRoute={`/inventory/${id}/edit`}
+               editRoute={ROUTES.INVENTORY.EDIT(id)}
             />
             <PageError apiError={apiError} />
             <div className="item-details__block">

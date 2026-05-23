@@ -1,4 +1,5 @@
 import axios from "axios";
+import { API } from "constants/api";
 
 const getBaseUrl = () => {
    const baseUrl =
@@ -15,21 +16,19 @@ const apiClient = axios.create({
 });
 
 const apiUtils = {
-   getAllWarehouses: () => apiClient.get("/warehouses"),
-   getWarehouseById: (warehouseId) =>
-      apiClient.get(`/warehouses/${warehouseId}`),
-   addWarehouse: (warehouseObj) => apiClient.post("/warehouses", warehouseObj),
-   updateWarehouse: (warehouseId, warehouseObj) =>
-      apiClient.put(`/warehouses/${warehouseId}`, warehouseObj),
-   deleteWarehouse: (warehouseId) =>
-      apiClient.delete(`/warehouses/${warehouseId}`),
+   getAllWarehouses: () => apiClient.get(API.WAREHOUSES.ALL),
+   getWarehouseById: (id) => apiClient.get(API.WAREHOUSES.BY_ID(id)),
+   addWarehouse: (payload) => apiClient.post(API.WAREHOUSES.ALL, payload),
+   updateWarehouse: (id, payload) =>
+      apiClient.put(API.WAREHOUSES.BY_ID(id), payload),
+   deleteWarehouse: (id) => apiClient.delete(API.WAREHOUSES.BY_ID(id)),
 
-   getAllInventory: () => apiClient.get("/inventory"),
-   getInventoryById: (itemId) => apiClient.get(`/inventory/${itemId}`),
-   addInventory: (itemObj) => apiClient.post("/inventory", itemObj),
-   updateInventory: (itemId, itemObj) =>
-      apiClient.put(`/inventory/${itemId}`, itemObj),
-   deleteInventory: (itemId) => apiClient.delete(`/inventory/${itemId}`),
+   getAllInventory: () => apiClient.get(API.INVENTORY.ALL),
+   getInventoryById: (id) => apiClient.get(API.INVENTORY.BY_ID(id)),
+   addInventory: (payload) => apiClient.post(API.INVENTORY.ALL, payload),
+   updateInventory: (id, payload) =>
+      apiClient.put(API.INVENTORY.BY_ID(id), payload),
+   deleteInventory: (id) => apiClient.delete(API.INVENTORY.BY_ID(id)),
 };
 
 export default apiUtils;

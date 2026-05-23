@@ -2,6 +2,7 @@ import React from "react";
 import "./Nav.scss";
 import { NavLink } from "react-router-dom";
 import instockLogo from "assets/logo/InStock-Logo_1x.png";
+import { ROUTES } from "constants/routes";
 
 export default function Nav() {
    return (
@@ -22,7 +23,7 @@ export default function Nav() {
             <ul className="nav__list">
                <li>
                   <NavLink
-                     to="/warehouses"
+                     to={ROUTES.WAREHOUSES.LIST}
                      className="nav__link"
                      activeClassName="nav__link--active"
                   >
@@ -31,7 +32,7 @@ export default function Nav() {
                </li>
                <li>
                   <NavLink
-                     to="/inventory"
+                     to={ROUTES.INVENTORY.LIST}
                      className="nav__link"
                      activeClassName="nav__link--active"
                   >

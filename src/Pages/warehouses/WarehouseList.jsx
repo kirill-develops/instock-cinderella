@@ -9,7 +9,8 @@ import ListPageHeader from "components/ListPageHeader/ListPageHeader";
 import PageError from "components/PageError/PageError";
 import Table from "components/Table/Table";
 import "styles/Pages.scss";
-import { WAREHOUSE_HEADERS } from "utils/constants";
+import { WAREHOUSE_HEADERS } from "constants/warehouse";
+import { ROUTES } from "constants/routes";
 
 class Warehouses extends ListPageBase {
    constructor(props) {
@@ -50,7 +51,7 @@ class Warehouses extends ListPageBase {
          <>
             <ListPageHeader
                title={"Warehouses"}
-               ctaRoute="/warehouses/add"
+               ctaRoute={ROUTES.WAREHOUSES.ADD}
                ctaText="Add New Warehouse"
             />
             <PageError apiError={apiError} />

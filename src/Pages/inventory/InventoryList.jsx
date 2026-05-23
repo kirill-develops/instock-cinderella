@@ -9,7 +9,8 @@ import ListPageHeader from "components/ListPageHeader/ListPageHeader";
 import PageError from "components/PageError/PageError";
 import "styles/Pages.scss";
 import Table from "components/Table/Table";
-import { INVENTORY_HEADERS } from "utils/constants";
+import { INVENTORY_HEADERS } from "constants/inventory";
+import { ROUTES } from "constants/routes";
 
 class Inventory extends ListPageBase {
    constructor(props) {
@@ -43,7 +44,7 @@ class Inventory extends ListPageBase {
          <>
             <ListPageHeader
                title={"Inventory"}
-               ctaRoute="/inventory/add"
+               ctaRoute={ROUTES.INVENTORY.ADD}
                ctaText="Add New Item"
             />
             <PageError apiError={apiError} />

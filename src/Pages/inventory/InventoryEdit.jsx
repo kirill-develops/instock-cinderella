@@ -3,6 +3,7 @@ import InventoryForm from "components/FormComponents/InventoryForm/InventoryForm
 import apiUtils from "utils/apiUtils";
 import SkeletonView from "components/SkeletonView/SkeletonView";
 import InventoryFormBase from "lib/InventoryFormBase";
+import { ROUTES } from "constants/routes";
 
 class EditInventoryItem extends InventoryFormBase {
    prefetchData = () => {
@@ -19,7 +20,7 @@ class EditInventoryItem extends InventoryFormBase {
 
    submitData = (payload) =>
       apiUtils.updateInventory(this.props.match.params.id, payload);
-   getRedirectPath = () => `/inventory/${this.props.match.params.id}`;
+   getRedirectPath = () => ROUTES.INVENTORY.DETAIL(this.props.match.params.id);
 
    render() {
       if (this.state.isLoading) return <SkeletonView variant="inventory" />;

@@ -9,7 +9,8 @@ import PageHeader from "components/PageHeader/PageHeader";
 import PageError from "components/PageError/PageError";
 import "styles/Pages.scss";
 import Table from "components/Table/Table";
-import { WAREHOUSE_INVENTORY_HEADERS } from "utils/constants";
+import { WAREHOUSE_INVENTORY_HEADERS } from "constants/warehouse";
+import { ROUTES } from "constants/routes";
 
 class WarehousePage extends ListPageBase {
    constructor(props) {
@@ -47,7 +48,9 @@ class WarehousePage extends ListPageBase {
             <PageHeader
                title={warehouse?.name}
                onBack={() => this.props.history.goBack()}
-               editRoute={warehouse ? `/warehouses/${warehouse.id}/edit` : null}
+               editRoute={
+                  warehouse ? ROUTES.WAREHOUSES.EDIT(warehouse.id) : null
+               }
             />
             <PageError apiError={apiError} />
             {warehouse && (

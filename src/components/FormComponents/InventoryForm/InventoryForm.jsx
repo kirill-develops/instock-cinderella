@@ -4,9 +4,10 @@ import PageHeader from "components/PageHeader/PageHeader";
 import PageError from "components/PageError/PageError";
 import FormField from "components/FormComponents/FormField/FormField";
 import FormError from "components/FormComponents/FormError/FormError";
-
-const CATEGORIES = ["Health", "Gear", "Accessories", "Apparel", "Electronics"];
-const STATUS_OPTIONS = ["In Stock", "Out of Stock"];
+import {
+   INVENTORY_CATEGORIES,
+   INVENTORY_STATUS_OPTIONS,
+} from "constants/inventory";
 
 const slugify = (str) => str.toLowerCase().replace(/\s+/g, "-");
 
@@ -95,7 +96,7 @@ const InventoryForm = ({
                      >
                         Please select
                      </option>
-                     {CATEGORIES.map((cat) => (
+                     {INVENTORY_CATEGORIES.map((cat) => (
                         <option
                            key={cat}
                            value={cat}
@@ -119,7 +120,7 @@ const InventoryForm = ({
                <div className="inventory-form__field">
                   <label className="inventory-form__label">Status</label>
                   <div className="inventory-form__radio-group">
-                     {STATUS_OPTIONS.map((val) => {
+                     {INVENTORY_STATUS_OPTIONS.map((val) => {
                         const id = `status-${slugify(val)}`;
                         return (
                            <div

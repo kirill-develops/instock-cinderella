@@ -3,6 +3,7 @@ import FormPageBase from "lib/FormPageBase";
 import WarehouseForm from "components/FormComponents/WarehouseForm/WarehouseForm";
 import apiUtils from "utils/apiUtils";
 import SkeletonView from "components/SkeletonView/SkeletonView";
+import { ROUTES } from "constants/routes";
 
 class EditWarehouse extends FormPageBase {
    prefetchData = () => {
@@ -24,7 +25,7 @@ class EditWarehouse extends FormPageBase {
 
    submitData = (payload) =>
       apiUtils.updateWarehouse(this.props.match.params.id, payload);
-   getRedirectPath = () => `/warehouses/${this.props.match.params.id}`;
+   getRedirectPath = () => ROUTES.WAREHOUSES.DETAIL(this.props.match.params.id);
 
    render() {
       if (this.state.isLoading) return <SkeletonView variant="warehouse" />;

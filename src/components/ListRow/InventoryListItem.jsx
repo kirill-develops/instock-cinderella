@@ -1,6 +1,7 @@
 import React from "react";
 import ListRow from "./ListRow";
 import ListRowCell from "./ListRowCell";
+import { ROUTES } from "constants/routes";
 
 export default function InventoryItem({
    itemObj,
@@ -20,8 +21,8 @@ export default function InventoryItem({
          primaryLabel="INVENTORY ITEM"
          variant="inventory"
          primaryText={itemName}
-         detailRoute={`/inventory/${id}`}
-         editRoute={`/inventory/${id}/edit`}
+         detailRoute={ROUTES.INVENTORY.DETAIL(id)}
+         editRoute={ROUTES.INVENTORY.EDIT(id)}
          deleteName={itemName}
          onDelete={onDelete}
       >

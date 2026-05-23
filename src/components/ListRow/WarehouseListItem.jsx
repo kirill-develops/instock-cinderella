@@ -1,6 +1,7 @@
 import React from "react";
 import ListRow from "./ListRow";
 import ListRowCell from "./ListRowCell";
+import { ROUTES } from "constants/routes";
 
 export default function WarehouseItem({ warehouseObj, onDelete }) {
    const { address, city, country, name, contact, id } = warehouseObj;
@@ -11,8 +12,8 @@ export default function WarehouseItem({ warehouseObj, onDelete }) {
          primaryLabel="WAREHOUSE"
          variant="warehouse"
          primaryText={name}
-         detailRoute={`/warehouses/${id}`}
-         editRoute={`/warehouses/${id}/edit`}
+         detailRoute={ROUTES.WAREHOUSES.DETAIL(id)}
+         editRoute={ROUTES.WAREHOUSES.EDIT(id)}
          deleteName={name}
          onDelete={onDelete}
       >

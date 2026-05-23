@@ -12,6 +12,7 @@ import InventoryList from "Pages/inventory/InventoryList";
 import Footer from "components/Footer/Footer";
 import "styles/App.scss";
 import PageLayout from "components/PageLayout/PageLayout";
+import { ROUTES } from "constants/routes";
 
 const App = () => {
    return (
@@ -21,7 +22,7 @@ const App = () => {
             <Switch>
                <Route
                   exact
-                  path="/warehouses/add"
+                  path={ROUTES.WAREHOUSES.ADD}
                   component={WarehouseAdd}
                />
                <Route
@@ -36,12 +37,12 @@ const App = () => {
                />
                <Route
                   exact
-                  path="/warehouses"
+                  path={ROUTES.WAREHOUSES.LIST}
                   component={WarehouseList}
                />
                <Route
                   exact
-                  path="/inventory/add"
+                  path={ROUTES.INVENTORY.ADD}
                   component={InventoryAdd}
                />
                <Route
@@ -56,13 +57,13 @@ const App = () => {
                />
                <Route
                   exact
-                  path="/inventory"
+                  path={ROUTES.INVENTORY.LIST}
                   component={InventoryList}
                />
                <Redirect
                   exact
                   from="/"
-                  to="/warehouses"
+                  to={ROUTES.WAREHOUSES.LIST}
                />
             </Switch>
          </PageLayout>

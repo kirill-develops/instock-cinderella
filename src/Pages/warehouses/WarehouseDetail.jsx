@@ -6,13 +6,13 @@ import SkeletonTable from "components/SkeletonTable/SkeletonTable";
 import ListPageBase from "lib/ListPageBase";
 import PageHeader from "components/PageHeader/PageHeader";
 import PageError from "components/PageError/PageError";
-import "styles/Pages.scss";
 import Table from "components/Table/Table";
 import { WAREHOUSE_INVENTORY_HEADERS } from "constants/warehouse";
 import { ROUTES } from "constants/routes";
 import SkeletonView from "components/SkeletonView/SkeletonView";
 import { ERROR_MESSAGES } from "constants/messages";
 import warehouseService from "services/warehouseService";
+import "styles/Pages.scss";
 
 class WarehousePage extends ListPageBase {
    constructor(props) {

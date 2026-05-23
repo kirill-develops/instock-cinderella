@@ -37,7 +37,7 @@ class QueryPageBase extends Component {
                   : getRequestErrorMessage(err, ERROR_MESSAGES.FETCH),
             });
          })
-         .finally(this.setState({ isLoading: false }));
+         .finally(() => this.setState({ isLoading: false }));
    };
 
    renderError = () => (

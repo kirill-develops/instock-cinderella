@@ -1,6 +1,6 @@
 import React from "react";
 import QueryPageBase from "lib/QueryPageBase";
-import PageHeader from "components/PageHeader/PageHeader";
+import PageHeadline from "components/PageHeadline/PageHeadline";
 import "styles/Pages.scss";
 import SkeletonView from "components/SkeletonView/SkeletonView";
 import PageError from "components/PageError/PageError";
@@ -44,7 +44,7 @@ class InventoryItemPage extends QueryPageBase {
 
       return (
          <>
-            <PageHeader
+            <PageHeadline
                title={itemName}
                onBack={this.handleBack}
                editRoute={ROUTES.INVENTORY.EDIT(id)}

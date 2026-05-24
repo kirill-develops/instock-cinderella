@@ -4,7 +4,7 @@ import InventoryListItem from "components/ListRow/InventoryListItem";
 import DeleteModal from "components/DeleteModal/DeleteModal";
 import SkeletonTable from "components/SkeletonTable/SkeletonTable";
 import ListPageBase from "lib/ListPageBase";
-import PageHeader from "components/PageHeader/PageHeader";
+import PageHeadline from "components/PageHeadline/PageHeadline";
 import PageError from "components/PageError/PageError";
 import Table from "components/Table/Table";
 import { WAREHOUSE_INVENTORY_HEADERS } from "constants/warehouse";
@@ -50,7 +50,7 @@ class WarehousePage extends ListPageBase {
 
       return (
          <>
-            <PageHeader
+            <PageHeadline
                title={warehouse.name}
                onBack={this.handleBack}
                editRoute={ROUTES.WAREHOUSES.EDIT(warehouse.id)}

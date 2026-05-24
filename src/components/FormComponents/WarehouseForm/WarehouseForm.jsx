@@ -1,6 +1,6 @@
 import React from "react";
 import "./WarehouseForm.scss";
-import PageHeader from "components/PageHeader/PageHeader";
+import PageHeadline from "components/PageHeadline/PageHeadline";
 import PageError from "components/PageError/PageError";
 import FormField from "components/FormComponents/FormField/FormField";
 import { CONTACT_FIELDS, WAREHOUSE_FIELDS } from "constants/warehouse";
@@ -55,7 +55,7 @@ const WarehouseForm = ({
 
    return (
       <>
-         <PageHeader
+         <PageHeadline
             title={title}
             onBack={onBack}
          />

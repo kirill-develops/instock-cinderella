@@ -1,8 +1,8 @@
 import { Link } from "react-router-dom";
-import "./ListPageHeader.scss";
+import "./ListPageHeadline.scss";
 import SearchIco from "assets/icons/search-24px.svg";
 
-const ListPageHeader = ({
+const ListPageHeadline = ({
    title,
    ctaRoute,
    ctaText,
@@ -43,4 +43,4 @@ const ListPageHeader = ({
    </div>
 );
 
-export default ListPageHeader;
+export default ListPageHeadline;

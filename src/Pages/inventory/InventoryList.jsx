@@ -4,7 +4,7 @@ import TableHeaders from "components/TableHeaders/TableHeaders";
 import InventoryListItem from "components/ListRow/InventoryListItem";
 import DeleteModal from "components/DeleteModal/DeleteModal";
 import SkeletonTable from "components/SkeletonTable/SkeletonTable";
-import ListPageHeader from "components/ListPageHeader/ListPageHeader";
+import ListPageHeadline from "components/ListPageHeadline/ListPageHeadline";
 import PageError from "components/PageError/PageError";
 import "styles/Pages.scss";
 import Table from "components/Table/Table";
@@ -42,7 +42,7 @@ class Inventory extends ListPageBase {
 
       return (
          <>
-            <ListPageHeader
+            <ListPageHeadline
                title={"Inventory"}
                ctaRoute={ROUTES.INVENTORY.ADD}
                ctaText="Add New Item"

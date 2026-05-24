@@ -4,7 +4,7 @@ import TableHeaders from "components/TableHeaders/TableHeaders";
 import WarehouseListItem from "components/ListRow/WarehouseListItem";
 import DeleteModal from "components/DeleteModal/DeleteModal";
 import SkeletonTable from "components/SkeletonTable/SkeletonTable";
-import ListPageHeader from "components/ListPageHeader/ListPageHeader";
+import ListPageHeadline from "components/ListPageHeadline/ListPageHeadline";
 import PageError from "components/PageError/PageError";
 import Table from "components/Table/Table";
 import { WAREHOUSE_HEADERS } from "constants/warehouse";
@@ -48,7 +48,7 @@ class Warehouses extends ListPageBase {
 
       return (
          <>
-            <ListPageHeader
+            <ListPageHeadline
                title={"Warehouses"}
                ctaRoute={ROUTES.WAREHOUSES.ADD}
                ctaText="Add New Warehouse"

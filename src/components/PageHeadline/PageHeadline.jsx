@@ -1,11 +1,10 @@
-// src/components/PageHeader/PageHeader.jsx
 import React from "react";
 import { Link } from "react-router-dom";
 import ArrowBack from "assets/icons/arrow_back-24px.svg";
 import EditIco from "assets/icons/edit-24px-white.svg";
-import "./PageHeader.scss";
+import "./PageHeadline.scss";
 
-const PageHeader = ({ title, onBack, editRoute }) => (
+const PageHeadline = ({ title, onBack, editRoute }) => (
    <div className="page-header">
       <button
          type="button"
@@ -39,4 +38,4 @@ const PageHeader = ({ title, onBack, editRoute }) => (
    </div>
 );
 
-export default PageHeader;
+export default PageHeadline;

@@ -26,22 +26,72 @@
 .skeleton-form {
    width: 100%;
 
-   // ── Shared header ─────────────────────────────────
+   // ── Shared header ─────────────────────────────────────────────────────────
    &__header {
-      display: flex;
-      align-items: center;
-      gap: 1rem;
-      padding: $mobile-inner-padding $mobile-outer-padding;
+      @include padding-horizontal-outer;
+      padding-bottom: $tablet-outer-padding;
 
-      @include tablet {
-         padding: $mobile-inner-padding $tablet-outer-padding;
+      &--detail,
+      &--form {
+         @include flex-row;
+         @include divider-bottom;
+         gap: 0.5rem;
+      }
+
+      &--list {
+         @include tablet {
+            display: flex;
+            align-items: center;
+         }
+
+         .skeleton-form__title {
+            width: 12rem;
+            margin-right: 0;
+            margin-bottom: $mobile-outer-padding;
+
+            @include tablet {
+               margin-right: auto;
+               margin-bottom: 0;
+            }
+         }
+
+         .skeleton-form__actions {
+            display: flex;
+            flex-direction: column;
+            padding-top: $mobile-outer-padding;
+
+            @include tablet {
+               flex-direction: row;
+               padding-top: 0;
+               gap: $tablet-inner-padding;
+               flex-shrink: 0;
+            }
+         }
+
+         .skeleton-form__search {
+            width: 100%;
+
+            @include tablet {
+               width: 13rem;
+               flex-shrink: 0;
+            }
+         }
+
+         .skeleton-form__cta-button {
+            width: 100%;
+
+            @include tablet {
+               width: 9rem;
+               flex-shrink: 0;
+            }
+         }
       }
    }
 
    &__back {
       @extend %shimmer;
-      width: 1.5rem;
-      height: 1.5rem;
+      height: $icon-height;
+      width: $icon-height;
       border-radius: 50%;
       flex-shrink: 0;
    }
@@ -49,19 +99,44 @@
    &__title {
       @extend %shimmer;
       height: 1.75rem;
-      width: 14rem;
+      width: 12rem;
+      border-radius: $input-border-radius;
+      margin-right: auto;
+   }
+
+   &__actions {
+      display: flex;
+      align-items: center;
+      gap: $mobile-outer-padding;
+   }
+
+   &__search {
+      @extend %shimmer;
+      height: 2.25rem;
+      width: 12rem;
+      border-radius: $input-border-radius;
+
+      @include tablet {
+         width: 20rem;
+      }
+   }
+
+   &__cta-button {
+      @extend %shimmer;
+      height: 2.25rem;
+      width: 8rem;
+      border-radius: $input-border-radius;
    }
 
    &__edit-button {
       @extend %shimmer;
-      width: 5rem;
       height: 2.25rem;
+      width: 5rem;
       border-radius: 2rem;
-      margin-left: auto;
       flex-shrink: 0;
    }
 
-   // ── Form variant ──────────────────────────────────
+   // ── Form variant ──────────────────────────────────────────────────────────
    &__body {
       display: flex;
       flex-direction: column;
@@ -79,8 +154,7 @@
 
       @include tablet {
          width: 50%;
-         margin-top: 1.5rem;
-         margin-bottom: 1.5rem;
+         margin-block: 1.5rem;
       }
 
       &--border {
@@ -140,8 +214,7 @@
 
    &__buttons {
       @include padding-horizontal-inner;
-      padding-top: 1rem;
-      padding-bottom: 1rem;
+      padding-block: 1rem;
       display: flex;
       gap: 1rem;
 
@@ -161,16 +234,22 @@
       }
    }
 
-   // ── Detail variant ────────────────────────────────
+   // ── Detail variant ────────────────────────────────────────────────────────
    &__detail-card {
-      // margin: $mobile-inner-padding $mobile-outer-padding;
       display: flex;
       flex-direction: column;
 
       @include tablet {
          flex-direction: row;
-         // margin: $mobile-inner-padding $tablet-outer-padding;
       }
+   }
+
+   &__detail-row {
+      display: flex;
+      flex-direction: row;
+      justify-content: space-between;
+      gap: $mobile-outer-padding;
+      width: 100%;
    }
 
    &__detail-column {
@@ -179,6 +258,15 @@
       gap: 1.5rem;
       padding: 1.5rem;
       flex: 1;
+
+      &--border {
+         border-top: 1px solid $color-border; // mobile — matches padding-bottom: 8px + divider
+
+         @include tablet {
+            border-top: none;
+            @include divider-left;
+         }
+      }
    }
 
    &__detail-field {
@@ -208,5 +296,45 @@
       height: 1.75rem;
       width: 5.5rem;
       border-radius: 1rem;
+   }
+
+   // ── Warehouse info panel ──────────────────────────────────────────────────────
+   &__warehouse-info {
+      @include padding-horizontal-inner;
+      padding-block: $mobile-outer-padding;
+      display: flex;
+      flex-direction: column;
+      gap: $mobile-outer-padding;
+      max-width: 60rem;
+
+      @include tablet {
+         flex-direction: row;
+         align-items: flex-start;
+      }
+   }
+
+   &__warehouse-col {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      flex-shrink: 0;
+
+      @include tablet {
+         flex-grow: 2;
+      }
+   }
+
+   &__warehouse-group {
+      display: flex;
+      flex-direction: row;
+      justify-content: space-between;
+      flex-grow: 3;
+      flex-shrink: 0;
+
+      @include tablet {
+         @include divider-left;
+         padding-left: $desktop-inner-padding;
+         gap: clamp($mobile-outer-padding, 10vw, 7rem);
+      }
    }
 }

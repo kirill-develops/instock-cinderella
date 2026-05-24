@@ -23,7 +23,9 @@ class InventoryItemPage extends QueryPageBase {
    setData = (item) => ({ item });
 
    render() {
-      if (this.state.isLoading) return <SkeletonView variant="detail" />;
+      if (this.state.isLoading)
+         return <SkeletonView variant="inventory-detail" />;
+
       if (!this.state.item) return this.renderError();
 
       const {

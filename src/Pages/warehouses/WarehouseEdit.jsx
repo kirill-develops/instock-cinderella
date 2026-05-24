@@ -16,7 +16,8 @@ class EditWarehouse extends FormPageBase {
    getRedirectPath = () => ROUTES.WAREHOUSES.DETAIL(this.props.match.params.id);
 
    render() {
-      if (this.state.isLoading) return <SkeletonView variant="warehouse" />;
+      if (this.state.isLoading)
+         return <SkeletonView variant="warehouse-form" />;
 
       return (
          <WarehouseForm

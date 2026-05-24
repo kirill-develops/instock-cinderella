@@ -10,7 +10,8 @@ class AddWarehousePage extends WarehouseFormBase {
    getRedirectPath = () => ROUTES.WAREHOUSES.LIST;
 
    render() {
-      if (this.state.isLoading) return <SkeletonView variant="warehouse" />;
+      if (this.state.isLoading)
+         return <SkeletonView variant="warehouse-form" />;
 
       return (
          <WarehouseForm

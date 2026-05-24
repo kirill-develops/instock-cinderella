@@ -8,6 +8,7 @@ const ListPageHeadline = ({
    ctaText,
    onSearch,
    searchValue,
+   isDisabled = false,
 }) => (
    <div className="list-header">
       <h1 className="list-header__title">{title}</h1>

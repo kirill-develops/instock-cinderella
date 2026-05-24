@@ -3,13 +3,13 @@ import ListPageBase from "lib/ListPageBase";
 import TableHeaders from "components/TableHeaders/TableHeaders";
 import WarehouseListItem from "components/ListRow/WarehouseListItem";
 import DeleteModal from "components/DeleteModal/DeleteModal";
-import SkeletonTable from "components/SkeletonTable/SkeletonTable";
 import ListPageHeadline from "components/ListPageHeadline/ListPageHeadline";
 import PageError from "components/PageError/PageError";
 import Table from "components/Table/Table";
 import { WAREHOUSE_HEADERS } from "constants/warehouse";
 import { ROUTES } from "constants/routes";
 import warehouseService from "services/warehouseService";
+import SkeletonView from "components/SkeletonView/SkeletonView";
 
 class Warehouses extends ListPageBase {
    fetchData = () => warehouseService.getAll();
@@ -35,6 +35,9 @@ class Warehouses extends ListPageBase {
    };
 
    render() {
+      if (this.state.isLoading)
+         return <SkeletonView variant="warehouse-list" />;
+
       const {
          sortConfig,
          isLoading,
@@ -64,13 +67,6 @@ class Warehouses extends ListPageBase {
                      headers={WAREHOUSE_HEADERS}
                      handleSort={this.handleSort}
                      sortConfig={sortConfig}
-                  />
-               }
-               skeleton={
-                  <SkeletonTable
-                     rows={6}
-                     columns={5}
-                     flexWeights={[0.8, 1, 0.9, 1.1, 0.5]}
                   />
                }
                rows={this.getFilteredArray().map((warehouseObj) => (

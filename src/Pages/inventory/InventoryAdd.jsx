@@ -16,7 +16,8 @@ class AddInventoryItem extends InventoryFormBase {
    getRedirectPath = () => ROUTES.INVENTORY.LIST;
 
    render() {
-      if (this.state.isLoading) return <SkeletonView variant="inventory" />;
+      if (this.state.isLoading)
+         return <SkeletonView variant="inventory-form" />;
 
       return (
          <InventoryForm

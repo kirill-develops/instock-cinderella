@@ -3,7 +3,6 @@ import ListPageBase from "lib/ListPageBase";
 import TableHeaders from "components/TableHeaders/TableHeaders";
 import InventoryListItem from "components/ListRow/InventoryListItem";
 import DeleteModal from "components/DeleteModal/DeleteModal";
-import SkeletonTable from "components/SkeletonTable/SkeletonTable";
 import ListPageHeadline from "components/ListPageHeadline/ListPageHeadline";
 import PageError from "components/PageError/PageError";
 import "styles/Pages.scss";
@@ -11,6 +10,7 @@ import Table from "components/Table/Table";
 import { INVENTORY_HEADERS } from "constants/inventory";
 import { ROUTES } from "constants/routes";
 import inventoryService from "services/inventoryService";
+import SkeletonView from "components/SkeletonView/SkeletonView";
 
 class Inventory extends ListPageBase {
    fetchData = () => inventoryService.getAll();
@@ -24,6 +24,9 @@ class Inventory extends ListPageBase {
       );
 
    render() {
+      if (this.state.isLoading)
+         return <SkeletonView variant="inventory-list" />;
+
       const {
          isLoading,
          apiError,
@@ -53,13 +56,6 @@ class Inventory extends ListPageBase {
                      headers={INVENTORY_HEADERS}
                      handleSort={this.handleSort}
                      sortConfig={sortConfig}
-                  />
-               }
-               skeleton={
-                  <SkeletonTable
-                     rows={6}
-                     columns={6}
-                     flexWeights={[1, 0.8, 0.9, 0.6, 0.8, 0.5]}
                   />
                }
                rows={this.getFilteredArray().map((itemObj) => (

@@ -36,17 +36,13 @@ class WarehousePage extends ListPageBase {
    performDelete = (id) => warehouseService.delete(id);
 
    render() {
-      if (this.state.isLoading) return <SkeletonView variant="warehouse" />;
+      if (this.state.isLoading)
+         return <SkeletonView variant="warehouse-detail" />;
+
       if (!this.state.warehouse) return this.renderError();
 
-      const {
-         isLoading,
-         apiError,
-         sortConfig,
-         warehouse,
-         toDeleteId,
-         toDeleteName,
-      } = this.state;
+      const { apiError, sortConfig, warehouse, toDeleteId, toDeleteName } =
+         this.state;
 
       return (
          <>

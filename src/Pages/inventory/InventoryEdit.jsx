@@ -24,7 +24,8 @@ class EditInventoryItem extends InventoryFormBase {
    getRedirectPath = () => ROUTES.INVENTORY.DETAIL(this.props.match.params.id);
 
    render() {
-      if (this.state.isLoading) return <SkeletonView variant="inventory" />;
+      if (this.state.isLoading)
+         return <SkeletonView variant="inventory-form" />;
 
       return (
          <InventoryForm

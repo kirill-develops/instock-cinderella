@@ -13,9 +13,8 @@ class InventoryItemPage extends QueryPageBase {
    constructor(props) {
       super(props);
       this.state = {
-         isLoading: true,
+         ...this.state,
          item: null,
-         apiError: "",
       };
    }
 

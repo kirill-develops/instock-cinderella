@@ -1,0 +1,17 @@
+@use "styles/partials" as *;
+
+.empty-search {
+   @include divider-top;
+   @include divider-bottom;
+   @include padding-horizontal-inner;
+   min-height: calc(3 * 1.6 * 1rem + 2 * $mobile-outer-padding);
+   padding-block: $mobile-outer-padding;
+   display: flex;
+   align-items: center;
+   justify-content: center;
+
+   &__message {
+      @include font-body-med;
+      text-align: center;
+   }
+}

@@ -13,31 +13,25 @@ import { ROUTES } from "constants/routes";
 import inventoryService from "services/inventoryService";
 
 class Inventory extends ListPageBase {
-   constructor(props) {
-      super(props);
-      this.state = {
-         isLoading: true,
-         inventoryArr: [],
-         toDeleteId: "",
-         toDeleteName: "",
-         apiError: "",
-         sortConfig: { key: "", isAscending: true },
-      };
-   }
-
    fetchData = () => inventoryService.getAll();
-   getDataArray = (state) => state.inventoryArr;
-   setDataArray = (arr) => ({ inventoryArr: arr });
    performDelete = (id) => inventoryService.delete(id);
+
+   filterData = (arr, query) =>
+      arr.filter(({ itemName, category, status, warehouseName }) =>
+         [itemName, category, status, warehouseName].some((val) =>
+            val?.toLowerCase().includes(query),
+         ),
+      );
 
    render() {
       const {
          isLoading,
          apiError,
          sortConfig,
-         inventoryArr,
          toDeleteId,
          toDeleteName,
+         searchInput,
+         searchQuery,
       } = this.state;
 
       return (
@@ -46,10 +40,14 @@ class Inventory extends ListPageBase {
                title={"Inventory"}
                ctaRoute={ROUTES.INVENTORY.ADD}
                ctaText="Add New Item"
+               onSearch={this.handleSearch}
+               searchValue={searchInput}
             />
             <PageError apiError={apiError} />
             <Table
                isLoading={isLoading}
+               searchQuery={searchQuery}
+               isSearchEmpty={this.isSearchEmpty}
                headers={
                   <TableHeaders
                      headers={INVENTORY_HEADERS}
@@ -64,7 +62,7 @@ class Inventory extends ListPageBase {
                      flexWeights={[1, 0.8, 0.9, 0.6, 0.8, 0.5]}
                   />
                }
-               rows={inventoryArr.map((itemObj) => (
+               rows={this.getFilteredArray().map((itemObj) => (
                   <InventoryListItem
                      key={itemObj.id}
                      itemObj={itemObj}

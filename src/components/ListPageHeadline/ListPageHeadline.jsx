@@ -19,8 +19,8 @@ const ListPageHeadline = ({
                placeholder="Search..."
                className="list-header__search"
                aria-label={`Search ${title}`}
-               onChange={onSearch}
                value={searchValue}
+               onChange={onSearch}
             />
             <img
                src={SearchIco}

@@ -2,10 +2,10 @@
 
 .page-header {
    @include padding-horizontal-outer;
+   @include divider-bottom;
    @include flex-row;
    gap: 0.5rem;
    padding-bottom: $tablet-outer-padding;
-   border-bottom: 1px solid $color-border;
 
    &__back-btn {
       @include button-icon-wrapper;

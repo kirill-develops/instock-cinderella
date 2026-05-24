@@ -12,22 +12,20 @@ import { ROUTES } from "constants/routes";
 import warehouseService from "services/warehouseService";
 
 class Warehouses extends ListPageBase {
-   constructor(props) {
-      super(props);
-      this.state = {
-         isLoading: true,
-         warehouseArr: [],
-         toDeleteId: "",
-         toDeleteName: "",
-         apiError: "",
-         sortConfig: { key: "", isAscending: true },
-      };
-   }
-
    fetchData = () => warehouseService.getAll();
-   getDataArray = (state) => state.warehouseArr;
-   setDataArray = (arr) => ({ warehouseArr: arr });
    performDelete = (id) => warehouseService.delete(id);
+
+   filterData = (arr, query) =>
+      arr.filter(({ name, city, address, contact }) =>
+         [
+            name,
+            city,
+            address,
+            contact?.name,
+            contact?.email,
+            contact?.phone,
+         ].some((val) => val?.toLowerCase().includes(query)),
+      );
 
    // nested key traversal for contact.name / contact.email
    getSortableValue = (obj, key) => {
@@ -41,9 +39,10 @@ class Warehouses extends ListPageBase {
          sortConfig,
          isLoading,
          apiError,
-         warehouseArr,
          toDeleteId,
          toDeleteName,
+         searchInput,
+         searchQuery,
       } = this.state;
 
       return (
@@ -52,10 +51,14 @@ class Warehouses extends ListPageBase {
                title={"Warehouses"}
                ctaRoute={ROUTES.WAREHOUSES.ADD}
                ctaText="Add New Warehouse"
+               onSearch={this.handleSearch}
+               searchValue={searchInput}
             />
             <PageError apiError={apiError} />
             <Table
                isLoading={isLoading}
+               searchQuery={searchQuery}
+               isSearchEmpty={this.isSearchEmpty}
                headers={
                   <TableHeaders
                      headers={WAREHOUSE_HEADERS}
@@ -70,7 +73,7 @@ class Warehouses extends ListPageBase {
                      flexWeights={[0.8, 1, 0.9, 1.1, 0.5]}
                   />
                }
-               rows={warehouseArr.map((warehouseObj) => (
+               rows={this.getFilteredArray().map((warehouseObj) => (
                   <WarehouseListItem
                      key={warehouseObj.id}
                      warehouseObj={warehouseObj}

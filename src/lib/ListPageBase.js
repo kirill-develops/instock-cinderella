@@ -3,13 +3,75 @@ import QueryPageBase from "./QueryPageBase";
 import { ERROR_MESSAGES } from "constants/messages";
 
 class ListPageBase extends QueryPageBase {
+   constructor(props) {
+      super(props);
+      this._searchTimer = null;
+
+      this.state = {
+         ...this.state,
+         dataArr: [],
+         searchQuery: "",
+         searchInput: "",
+         toDeleteId: "",
+         toDeleteName: "",
+         sortConfig: { key: "", isAscending: true },
+      };
+   }
    // subclasses implement these:
    // fetchData(id)         — returns a Promise
-   // getDataArray(state)   — returns the array to sort
-   // setDataArray(arr)     — returns partial state to set
    // getSortableValue(obj, key) — optional, defaults to obj[key]
 
-   setData = (data) => this.setDataArray(data);
+   setDataArray = (arr) => ({ dataArr: arr });
+   getDataArray = (state) => state.dataArr;
+
+   setData = (data) => {
+      clearTimeout(this._searchTimer);
+      return {
+         ...this.setDataArray(data),
+         searchInput: "",
+         searchQuery: "",
+      };
+   };
+
+   filterData = (arr, query) => arr;
+
+   getFilteredArray = () => {
+      const arr = this.getDataArray(this.state);
+      const query = this.state.searchQuery?.trim().toLowerCase();
+
+      if (!query) return arr;
+
+      return this.filterData(arr, query);
+   };
+
+   handleSearch = (e) => {
+      const value = e.target.value;
+
+      this.setState({ searchInput: value });
+
+      clearTimeout(this._searchTimer);
+
+      if (!value) {
+         this.setState({ searchQuery: "" });
+         return;
+      }
+
+      this._searchTimer = setTimeout(() => {
+         this.setState({ searchQuery: value });
+      }, 300);
+   };
+
+   get isSearchEmpty() {
+      const { isLoading, searchQuery } = this.state;
+      return (
+         !isLoading && !!searchQuery && this.getFilteredArray().length === 0
+      );
+   }
+
+   componentWillUnmount() {
+      clearTimeout(this._searchTimer);
+      super.componentWillUnmount?.();
+   }
 
    toggleModal = (id, name, triggerEl = null) => {
       this._deleteTrigger = triggerEl;
@@ -47,7 +109,6 @@ class ListPageBase extends QueryPageBase {
    };
 
    getSortableValue = (obj, key) => obj[key] || "";
-
    handleSort = (header) => {
       if (!header.key) return;
 
@@ -78,7 +139,7 @@ class ListPageBase extends QueryPageBase {
          });
 
          return {
-            ...this.setDataArray(sorted, prevState),
+            ...this.setDataArray(sorted),
             sortConfig: { key: header.key, isAscending },
          };
       });

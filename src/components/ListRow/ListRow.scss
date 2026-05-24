@@ -12,9 +12,9 @@
    width: 100%;
 
    @include tablet {
+      @include divider-bottom;
       padding-block: $mobile-outer-padding;
       border-top: none;
-      border-bottom: 1px solid $color-border;
    }
 
    &:hover {

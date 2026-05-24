@@ -1,10 +1,17 @@
 import PageError from "components/PageError/PageError";
-import PageHeader from "components/PageHeader/PageHeader";
+import PageHeadline from "components/PageHeadline/PageHeadline";
 import { ERROR_MESSAGES } from "constants/messages";
 import { Component } from "react";
 import { getRequestErrorMessage } from "utils/requestUtils";
 
 class QueryPageBase extends Component {
+   constructor(props) {
+      super(props);
+      this.state = {
+         isLoading: true,
+         apiError: "",
+      };
+   }
    // subclass implements:
    // fetchData(id) — returns a Promise
 
@@ -42,7 +49,7 @@ class QueryPageBase extends Component {
 
    renderError = () => (
       <>
-         <PageHeader
+         <PageHeadline
             title={"Error"}
             onBack={this.handleBack}
          />

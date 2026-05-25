@@ -71,7 +71,7 @@ class Warehouses extends ListPageBase {
                      onDelete={this.toggleModal}
                   />
                ))}
-               skeleton={<SkeletonTable {...PAGE_CONFIG.warehouse.skeleton} />}
+               skeleton={<SkeletonTable {...PAGE_CONFIG.warehouses.skeleton} />}
             />
 
             <DeleteModal

@@ -1,7 +1,7 @@
 import React from "react";
 import ListRow from "./ListRow";
 import ListRowCell from "./ListRowCell";
-import { ROUTES } from "constants/routes";
+import { ROUTES } from "constants";
 
 export default function WarehouseItem({ warehouseObj, onDelete }) {
    const { address, city, country, name, contact, id } = warehouseObj;

@@ -2,8 +2,10 @@
 @use "colors" as *;
 @use "typography" as *;
 @use "breakpoints" as *;
+@use "buttons" as *;
+@use "animations" as *;
 
-@mixin form {
+@mixin input-field {
    @include font-body-med;
    font-family: $font-stack;
    height: 36px;
@@ -29,5 +31,16 @@
 
    &--error {
       border: solid 1px $color-error;
+   }
+
+   &--loading {
+      &::placeholder {
+         @include loading-text;
+      }
+   }
+
+   &:disabled {
+      @include action-disabled;
+      background-color: $color-background-light;
    }
 }

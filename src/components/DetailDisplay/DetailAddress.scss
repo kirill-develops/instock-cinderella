@@ -1,0 +1,34 @@
+@use "styles/partials" as *;
+
+.detail-address {
+   &__label {
+      @include font-table-header;
+      margin-bottom: 4px;
+   }
+
+   &__value {
+      @include font-body-sml;
+
+      &--break {
+         @include tablet {
+            display: block;
+         }
+      }
+   }
+
+   &--shimmer {
+      @include shimmer-field(30%);
+      display: inline-block;
+      height: 1em;
+      vertical-align: middle;
+
+      &-secondary {
+         width: 40%;
+
+         @include tablet {
+            display: block;
+            width: 45%;
+         }
+      }
+   }
+}

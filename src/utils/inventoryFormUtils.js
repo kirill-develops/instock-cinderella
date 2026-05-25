@@ -1,4 +1,4 @@
-import { INVENTORY_STATUS } from "constants/inventory";
+import { INVENTORY_STATUS } from "constants";
 import { hasMinLength, isBlank } from "./formUtils";
 
 const getInventoryFormValues = (source) => {

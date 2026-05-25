@@ -1,0 +1,62 @@
+@use "colors" as *;
+@use "variables" as *;
+
+@keyframes skeleton-shimmer {
+   0% {
+      background-position: 100% 0;
+   }
+
+   100% {
+      background-position: -100% 0;
+   }
+}
+
+%shimmer {
+   background: linear-gradient(
+      90deg,
+      $color-cloud 20%,
+      $color-white 50%,
+      $color-cloud 80%
+   );
+   background-size: 220% 100%;
+   animation: skeleton-shimmer 1.2s ease-in-out infinite;
+   border-radius: 0.25rem;
+}
+
+@mixin shimmer-field($width: 60%) {
+   @extend %shimmer;
+   color: transparent;
+   border-radius: $input-border-radius;
+   display: block;
+   width: $width;
+}
+
+@keyframes pulse {
+   0%,
+   100% {
+      opacity: 0.8;
+   }
+
+   50% {
+      opacity: 1.4;
+   }
+}
+
+@mixin loading-text {
+   animation: pulse 1.5s ease-in-out infinite;
+}
+
+@keyframes light-pulse {
+   0%,
+   100% {
+      opacity: 0.25;
+   }
+
+   50% {
+      opacity: 0.5;
+   }
+}
+
+@mixin loading-text-light {
+   animation: light-pulse 2s ease-in-out infinite;
+}

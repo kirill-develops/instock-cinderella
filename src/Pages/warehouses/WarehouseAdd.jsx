@@ -1,8 +1,7 @@
 import React from "react";
 import WarehouseForm from "components/FormComponents/WarehouseForm/WarehouseForm";
-import SkeletonView from "components/SkeletonView/SkeletonView";
 import WarehouseFormBase from "lib/WarehouseFormBase";
-import { ROUTES } from "constants/routes";
+import { ROUTES } from "constants";
 import warehouseService from "services/warehouseService";
 
 class AddWarehousePage extends WarehouseFormBase {
@@ -10,9 +9,6 @@ class AddWarehousePage extends WarehouseFormBase {
    getRedirectPath = () => ROUTES.WAREHOUSES.LIST;
 
    render() {
-      if (this.state.isLoading)
-         return <SkeletonView variant="warehouse-form" />;
-
       return (
          <WarehouseForm
             title="Add New Warehouse"

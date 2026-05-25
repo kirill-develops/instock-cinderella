@@ -1,6 +1,6 @@
 import PageError from "components/PageError/PageError";
 import PageHeadline from "components/PageHeadline/PageHeadline";
-import { ERROR_MESSAGES } from "constants/messages";
+import { ERROR_MESSAGES } from "constants";
 import { Component } from "react";
 import { getRequestErrorMessage } from "utils/requestUtils";
 

@@ -8,6 +8,6 @@
    }
 
    &__field {
-      @include form;
+      @include input-field;
    }
 }

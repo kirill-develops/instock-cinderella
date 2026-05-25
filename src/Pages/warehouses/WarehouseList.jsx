@@ -6,10 +6,9 @@ import DeleteModal from "components/DeleteModal/DeleteModal";
 import ListPageHeadline from "components/ListPageHeadline/ListPageHeadline";
 import PageError from "components/PageError/PageError";
 import Table from "components/Table/Table";
-import { WAREHOUSE_HEADERS } from "constants/warehouse";
-import { ROUTES } from "constants/routes";
+import { WAREHOUSE_HEADERS, PAGE_CONFIG } from "constants";
 import warehouseService from "services/warehouseService";
-import SkeletonView from "components/SkeletonView/SkeletonView";
+import SkeletonTable from "components/SkeletonTable/SkeletonTable";
 
 class Warehouses extends ListPageBase {
    fetchData = () => warehouseService.getAll();
@@ -35,9 +34,6 @@ class Warehouses extends ListPageBase {
    };
 
    render() {
-      if (this.state.isLoading)
-         return <SkeletonView variant="warehouse-list" />;
-
       const {
          sortConfig,
          isLoading,
@@ -51,11 +47,10 @@ class Warehouses extends ListPageBase {
       return (
          <>
             <ListPageHeadline
-               title={"Warehouses"}
-               ctaRoute={ROUTES.WAREHOUSES.ADD}
-               ctaText="Add New Warehouse"
+               {...PAGE_CONFIG.warehouses}
                onSearch={this.handleSearch}
                searchValue={searchInput}
+               isDisabled={isLoading}
             />
             <PageError apiError={apiError} />
             <Table
@@ -76,6 +71,7 @@ class Warehouses extends ListPageBase {
                      onDelete={this.toggleModal}
                   />
                ))}
+               skeleton={<SkeletonTable {...PAGE_CONFIG.warehouse.skeleton} />}
             />
 
             <DeleteModal

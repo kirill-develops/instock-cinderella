@@ -1,21 +1,21 @@
-import React from "react";
+import React, { useMemo } from "react";
 import "./InventoryForm.scss";
 import PageHeadline from "components/PageHeadline/PageHeadline";
 import PageError from "components/PageError/PageError";
 import FormField from "components/FormComponents/FormField/FormField";
-import FormError from "components/FormComponents/FormError/FormError";
 import {
    INVENTORY_CATEGORIES,
    INVENTORY_STATUS_OPTIONS,
-} from "constants/inventory";
-import { VALIDATION_MESSAGES } from "constants/messages";
-
-const slugify = (str) => str.toLowerCase().replace(/\s+/g, "-");
+   VALIDATION_MESSAGES,
+} from "constants";
+import { FormSelect, FormTextarea, FormRadioGroup } from "../";
 
 const InventoryForm = ({
    title,
+   titlePrefix,
    submitLabel,
    apiError,
+   isLoading,
    isSubmitting,
    formErrors,
    itemName,
@@ -33,13 +33,28 @@ const InventoryForm = ({
 }) => {
    const error = formErrors ?? {};
 
-   const ctaLabelClassName = `inventory-form__save-button${variant === "add" ? " inventory-form__save-button-add" : ""}`;
+   const isDisabled = useMemo(
+      () => isSubmitting || isLoading,
+      [isSubmitting, isLoading],
+   );
+
+   const fieldProps = { onChange, isLoading, isSubmitting };
+
+   const ctaLabelClassName = [
+      "inventory-form__save-button",
+      variant === "add" ? "inventory-form__save-button-add" : "",
+      isSubmitting || isLoading ? "inventory-form__save-button--disabled" : "",
+   ]
+      .filter(Boolean)
+      .join(" ");
 
    return (
       <>
          <PageHeadline
+            titlePrefix={titlePrefix}
             title={title}
             onBack={onBack}
+            isLoading={isLoading && variant === "edit"}
          />
          <PageError apiError={apiError} />
          <form
@@ -54,65 +69,38 @@ const InventoryForm = ({
                   name="itemName"
                   type="text"
                   value={itemName}
-                  onChange={onChange}
                   isValid={error.itemName}
                   errorMessage={VALIDATION_MESSAGES.REQUIRED}
+                  {...fieldProps}
                />
 
-               <div className="inventory-form__field">
-                  <label className="inventory-form__label">Description</label>
-                  <textarea
-                     name="description"
-                     placeholder="Please enter item description"
-                     autoComplete="off"
-                     value={description}
-                     onChange={onChange}
-                     className={`inventory-form__description${
-                        error.description === false
-                           ? ` inventory-form__description--error`
-                           : ""
-                     }`}
-                  />
-                  <FormError
-                     name={"description"}
-                     isValid={error.description}
-                     errorMessage={VALIDATION_MESSAGES.MIN_LENGTH(10)}
-                  />
-               </div>
+               <FormTextarea
+                  label="Description"
+                  name="description"
+                  value={description}
+                  isValid={error.description}
+                  errorMessage={VALIDATION_MESSAGES.MIN_LENGTH(10)}
+                  placeholder="Please enter item description"
+                  {...fieldProps}
+               />
 
-               <div className="inventory-form__field">
-                  <label className="inventory-form__label">Category</label>
-                  <select
-                     name="category"
-                     value={category}
-                     onChange={onChange}
-                     className={`inventory-form__dropdown${
-                        error.category === false
-                           ? ` inventory-form__dropdown--error`
-                           : ""
-                     }`}
-                  >
+               <FormSelect
+                  label="Category"
+                  name="category"
+                  value={category}
+                  isValid={error.category}
+                  errorMessage={VALIDATION_MESSAGES.REQUIRED}
+                  {...fieldProps}
+               >
+                  {INVENTORY_CATEGORIES.map((cat) => (
                      <option
-                        value=""
-                        disabled
+                        key={cat}
+                        value={cat}
                      >
-                        Please select
+                        {cat}
                      </option>
-                     {INVENTORY_CATEGORIES.map((cat) => (
-                        <option
-                           key={cat}
-                           value={cat}
-                        >
-                           {cat}
-                        </option>
-                     ))}
-                  </select>
-                  <FormError
-                     name={"category"}
-                     isValid={error.category}
-                     errorMessage={VALIDATION_MESSAGES.REQUIRED}
-                  />
-               </div>
+                  ))}
+               </FormSelect>
             </div>
 
             <div className="inventory-form__card inventory-form__card--border">
@@ -120,41 +108,16 @@ const InventoryForm = ({
                   Item Availability
                </h3>
 
-               <div className="inventory-form__field">
-                  <label className="inventory-form__label">Status</label>
-                  <div className="inventory-form__radio-group">
-                     {INVENTORY_STATUS_OPTIONS.map((val) => {
-                        const id = `status-${slugify(val)}`;
-                        return (
-                           <div
-                              key={val}
-                              className="inventory-form__radio-option"
-                           >
-                              <input
-                                 type="radio"
-                                 id={id}
-                                 name="status"
-                                 value={val}
-                                 checked={status === val}
-                                 onChange={onChange}
-                                 className="inventory-form__radio"
-                              />
-                              <label
-                                 className="inventory-form__radio-label"
-                                 htmlFor={val}
-                              >
-                                 {val}
-                              </label>
-                           </div>
-                        );
-                     })}
-                  </div>
-                  <FormError
-                     name={"status"}
-                     isValid={error.status}
-                     errorMessage={VALIDATION_MESSAGES.REQUIRED}
-                  />
-               </div>
+               <FormRadioGroup
+                  label="Status"
+                  name="status"
+                  value={status}
+                  options={INVENTORY_STATUS_OPTIONS}
+                  onChange={onChange}
+                  isDisabled={isDisabled}
+                  isValid={error.status}
+                  errorMessage={VALIDATION_MESSAGES.REQUIRED}
+               />
 
                {isInStock && (
                   <FormField
@@ -162,46 +125,30 @@ const InventoryForm = ({
                      name="quantity"
                      type="number"
                      value={quantity}
-                     onChange={onChange}
                      isValid={error.quantity}
                      errorMessage={VALIDATION_MESSAGES.REQUIRED}
                      min={0}
+                     {...fieldProps}
                   />
                )}
 
-               <div className="inventory-form__field">
-                  <label className="inventory-form__label">Warehouse</label>
-                  <select
-                     name="warehouseName"
-                     value={warehouseName}
-                     onChange={onChange}
-                     className={`inventory-form__dropdown${
-                        error.warehouseName === false
-                           ? ` inventory-form__dropdown--error`
-                           : ""
-                     }`}
-                  >
+               <FormSelect
+                  label="Warehouse"
+                  name="warehouseName"
+                  value={warehouseName}
+                  isValid={error.warehouseName}
+                  errorMessage={VALIDATION_MESSAGES.REQUIRED}
+                  {...fieldProps}
+               >
+                  {(warehouseArr ?? []).map(({ id, name }) => (
                      <option
-                        value=""
-                        disabled
+                        key={id}
+                        value={name}
                      >
-                        Please select
+                        {name}
                      </option>
-                     {warehouseArr.map(({ id, name }) => (
-                        <option
-                           key={id}
-                           value={name}
-                        >
-                           {name}
-                        </option>
-                     ))}
-                  </select>
-                  <FormError
-                     name={"warehouseName"}
-                     isValid={error.warehouseName}
-                     errorMessage={VALIDATION_MESSAGES.REQUIRED}
-                  />
-               </div>
+                  ))}
+               </FormSelect>
             </div>
 
             <div className="inventory-form__buttons">
@@ -214,8 +161,8 @@ const InventoryForm = ({
                </button>
                <button
                   type="submit"
-                  disabled={isSubmitting}
-                  aria-disabled={isSubmitting}
+                  disabled={isDisabled}
+                  aria-disabled={isDisabled}
                   className={ctaLabelClassName}
                >
                   {isSubmitting ? "Saving..." : submitLabel}

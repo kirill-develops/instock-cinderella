@@ -1,8 +1,7 @@
 import React from "react";
 import InventoryForm from "components/FormComponents/InventoryForm/InventoryForm";
-import SkeletonView from "components/SkeletonView/SkeletonView";
 import InventoryFormBase from "lib/InventoryFormBase";
-import { ROUTES } from "constants/routes";
+import { ROUTES } from "constants";
 import inventoryService from "services/inventoryService";
 import warehouseService from "services/warehouseService";
 
@@ -16,9 +15,6 @@ class AddInventoryItem extends InventoryFormBase {
    getRedirectPath = () => ROUTES.INVENTORY.LIST;
 
    render() {
-      if (this.state.isLoading)
-         return <SkeletonView variant="inventory-form" />;
-
       return (
          <InventoryForm
             title="Add New Inventory Item"

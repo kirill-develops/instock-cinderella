@@ -1,8 +1,7 @@
 import React from "react";
 import FormPageBase from "lib/FormPageBase";
 import WarehouseForm from "components/FormComponents/WarehouseForm/WarehouseForm";
-import SkeletonView from "components/SkeletonView/SkeletonView";
-import { ROUTES } from "constants/routes";
+import { ROUTES } from "constants";
 import warehouseService from "services/warehouseService";
 
 class EditWarehouse extends FormPageBase {
@@ -16,14 +15,10 @@ class EditWarehouse extends FormPageBase {
    getRedirectPath = () => ROUTES.WAREHOUSES.DETAIL(this.props.match.params.id);
 
    render() {
-      if (this.state.isLoading)
-         return <SkeletonView variant="warehouse-form" />;
-
       return (
          <WarehouseForm
-            title={`Edit Warehouse${
-               this.state.name ? `: ${this.state.name}` : ""
-            }`}
+            titlePrefix="Edit Warehouse: "
+            title={this.state.name ? `${this.state.name}` : ""}
             submitLabel="Save"
             variant="edit"
             {...this.state}

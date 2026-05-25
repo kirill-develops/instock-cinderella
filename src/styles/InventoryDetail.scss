@@ -1,0 +1,55 @@
+@use "./partials/" as *;
+
+// ─── Inventory Details Page (single item detail)
+// ─────────────────────────────────
+.inventory-detail {
+   @include padding-horizontal-inner;
+   padding-block: $mobile-outer-padding;
+   display: flex;
+   flex-direction: column;
+   justify-content: flex-start;
+
+   @include tablet {
+      padding-block: $mobile-inner-padding;
+      flex-direction: row;
+   }
+
+   &__col {
+      padding-bottom: $mobile-outer-padding;
+      display: flex;
+      flex-direction: column;
+      gap: $mobile-outer-padding;
+
+      @include tablet {
+         width: 50%;
+         padding-right: $mobile-inner-padding;
+      }
+
+      &--border {
+         @include tablet {
+            @include divider-left;
+            padding-left: $desktop-inner-padding;
+            padding-right: 0;
+         }
+      }
+   }
+
+   &__row {
+      display: flex;
+      flex-direction: row;
+      justify-content: flex-start;
+      gap: $desktop-inner-padding;
+
+      @include tablet {
+         gap: calc(2 * $desktop-inner-padding);
+      }
+   }
+
+   &__value {
+      @include font-body-med;
+
+      &--shimmer {
+         @include shimmer-field(70%);
+      }
+   }
+}

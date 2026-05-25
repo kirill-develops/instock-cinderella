@@ -1,0 +1,6 @@
+@use "styles/partials" as *;
+
+.label {
+   @include font-table-header;
+   margin-bottom: 4px;
+}

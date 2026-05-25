@@ -1,0 +1,22 @@
+@use "styles/partials" as *;
+
+.status-tag {
+   display: inline-block;
+
+   &__label {
+      @include font-table-header;
+      margin-bottom: 4px;
+   }
+
+   &--shimmer {
+      @include shimmer-field(5rem);
+   }
+
+   &--out-stock {
+      @include tag-out-stock;
+   }
+
+   &--in-stock {
+      @include tag-in-stock;
+   }
+}

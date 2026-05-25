@@ -5,12 +5,10 @@ import InventoryListItem from "components/ListRow/InventoryListItem";
 import DeleteModal from "components/DeleteModal/DeleteModal";
 import ListPageHeadline from "components/ListPageHeadline/ListPageHeadline";
 import PageError from "components/PageError/PageError";
-import "styles/Pages.scss";
 import Table from "components/Table/Table";
-import { INVENTORY_HEADERS } from "constants/inventory";
-import { ROUTES } from "constants/routes";
 import inventoryService from "services/inventoryService";
-import SkeletonView from "components/SkeletonView/SkeletonView";
+import SkeletonTable from "components/SkeletonTable/SkeletonTable";
+import { INVENTORY_HEADERS, PAGE_CONFIG } from "constants";
 
 class Inventory extends ListPageBase {
    fetchData = () => inventoryService.getAll();
@@ -24,9 +22,6 @@ class Inventory extends ListPageBase {
       );
 
    render() {
-      if (this.state.isLoading)
-         return <SkeletonView variant="inventory-list" />;
-
       const {
          isLoading,
          apiError,
@@ -40,11 +35,10 @@ class Inventory extends ListPageBase {
       return (
          <>
             <ListPageHeadline
-               title={"Inventory"}
-               ctaRoute={ROUTES.INVENTORY.ADD}
-               ctaText="Add New Item"
+               {...PAGE_CONFIG.inventory}
                onSearch={this.handleSearch}
                searchValue={searchInput}
+               isDisabled={isLoading}
             />
             <PageError apiError={apiError} />
             <Table
@@ -65,6 +59,7 @@ class Inventory extends ListPageBase {
                      onDelete={this.toggleModal}
                   />
                ))}
+               skeleton={<SkeletonTable {...PAGE_CONFIG.inventory.skeleton} />}
             />
             <DeleteModal
                toDeleteId={toDeleteId}

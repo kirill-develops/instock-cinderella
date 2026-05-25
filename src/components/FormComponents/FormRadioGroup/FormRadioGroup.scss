@@ -1,0 +1,35 @@
+@use "styles/partials/" as *;
+
+.form-radio-group {
+   &__label {
+      @include font-labels-links-buttons;
+   }
+
+   &__options {
+      display: flex;
+      justify-content: flex-start;
+      gap: 2rem;
+
+      &--disabled {
+         @include action-disabled;
+      }
+
+      @include tablet {
+         width: 15rem;
+      }
+   }
+
+   &__option {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+   }
+
+   &__input-label {
+      @include font-body-med;
+
+      &--disabled {
+         @include action-disabled;
+      }
+   }
+}

@@ -1,9 +1,9 @@
-import { ERROR_MESSAGES } from "constants/messages";
 import { Component } from "react";
 import {
    getRequestErrorMessage,
    getServerFieldErrors,
 } from "utils/requestUtils";
+import { ERROR_MESSAGES } from "constants";
 
 class FormPageBase extends Component {
    constructor(props) {

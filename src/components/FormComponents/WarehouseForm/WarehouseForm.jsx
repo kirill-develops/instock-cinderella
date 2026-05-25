@@ -1,12 +1,13 @@
-import React from "react";
+import React, { useCallback, useMemo } from "react";
 import "./WarehouseForm.scss";
 import PageHeadline from "components/PageHeadline/PageHeadline";
 import PageError from "components/PageError/PageError";
-import FormField from "components/FormComponents/FormField/FormField";
-import { CONTACT_FIELDS, WAREHOUSE_FIELDS } from "constants/warehouse";
+import { FormField } from "../";
+import { CONTACT_FIELDS, WAREHOUSE_FIELDS } from "constants";
 
 const WarehouseForm = ({
    title,
+   titlePrefix,
    submitLabel = "Save",
    apiError,
    isSubmitting,
@@ -22,42 +23,59 @@ const WarehouseForm = ({
    onSubmit,
    onChange,
    onBack,
+   isLoading,
    variant = "add",
 }) => {
-   const errors = formErrors ?? {};
+   const errors = useMemo(() => formErrors ?? {}, [formErrors]);
 
-   const values = {
-      name,
-      address,
-      city,
-      country,
-      contactName,
-      position,
-      phone,
-      email,
-   };
+   const values = useMemo(
+      () => ({
+         name,
+         address,
+         city,
+         country,
+         contactName,
+         position,
+         phone,
+         email,
+      }),
+      [name, address, city, country, contactName, position, phone, email],
+   );
 
-   const renderFields = (fields) =>
-      fields.map(({ label, name, type, error }) => (
-         <FormField
-            key={name}
-            label={label}
-            name={name}
-            type={type}
-            value={values[name]}
-            onChange={onChange}
-            isValid={errors[name]}
-            errorMessage={error}
-         />
-      ));
+   const renderFields = useCallback(
+      (fields) =>
+         fields.map(({ label, name, type, error }) => (
+            <FormField
+               key={name}
+               label={label}
+               name={name}
+               type={type}
+               value={values[name]}
+               onChange={onChange}
+               isValid={errors[name]}
+               errorMessage={error}
+               isLoading={isLoading}
+               isSubmitting={isSubmitting}
+            />
+         )),
+      [errors, onChange, values, isLoading, isSubmitting],
+   );
 
-   const ctaLabelClassName = `warehouse-form__save-button${variant === "add" ? " warehouse-form__save-button-add" : ""}`;
+   const ctaLabelClassName = [
+      "warehouse-form__save-button",
+      variant === "add" ? "warehouse-form__save-button-add" : "",
+      isSubmitting || isLoading ? "warehouse-form__save-button--disabled" : "",
+   ]
+      .filter(Boolean)
+      .join(" ");
 
    return (
       <>
          <PageHeadline
+            titlePrefix={titlePrefix}
             title={title}
             onBack={onBack}
+            isLoading={isLoading && variant === "edit"}
          />
          <PageError apiError={apiError} />
          <form
@@ -86,8 +104,8 @@ const WarehouseForm = ({
                </button>
                <button
                   type="submit"
-                  disabled={isSubmitting}
-                  aria-disabled={isSubmitting}
+                  disabled={isSubmitting || isLoading}
+                  aria-disabled={isSubmitting || isLoading}
                   className={ctaLabelClassName}
                >
                   {isSubmitting ? "Saving..." : submitLabel}

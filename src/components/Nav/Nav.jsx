@@ -1,8 +1,8 @@
 import React from "react";
-import "./Nav.scss";
 import { NavLink } from "react-router-dom";
 import instockLogo from "assets/logo/InStock-Logo_1x.png";
-import { ROUTES } from "constants/routes";
+import { ROUTES } from "constants";
+import "./Nav.scss";
 
 export default function Nav() {
    return (

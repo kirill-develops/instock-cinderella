@@ -18,7 +18,9 @@ const ListPageHeadline = ({
                type="search"
                name="search"
                placeholder="Search..."
-               className="list-header__search"
+               className={`list-header__search${
+                  isDisabled ? " list-header__search--disabled" : ""
+               }`}
                aria-label={`Search ${title}`}
                value={searchValue}
                onChange={onSearch}
@@ -34,7 +36,11 @@ const ListPageHeadline = ({
             <div className="list-header__cta-housing">
                <Link
                   to={ctaRoute}
-                  className="list-header__cta"
+                  aria-disabled={isDisabled}
+                  onClick={isDisabled ? (e) => e.preventDefault() : undefined}
+                  className={`list-header__cta${
+                     isDisabled ? " list-header__cta--disabled" : ""
+                  }`}
                >
                   {ctaText}
                </Link>

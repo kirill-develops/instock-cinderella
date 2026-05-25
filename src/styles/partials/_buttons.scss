@@ -63,3 +63,9 @@
       border-radius: 3px;
    }
 }
+
+@mixin action-disabled {
+   opacity: 0.45;
+   cursor: not-allowed;
+   pointer-events: none;
+}

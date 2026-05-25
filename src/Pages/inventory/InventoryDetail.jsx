@@ -1,13 +1,11 @@
 import React from "react";
 import QueryPageBase from "lib/QueryPageBase";
 import PageHeadline from "components/PageHeadline/PageHeadline";
-import "styles/Pages.scss";
-import SkeletonView from "components/SkeletonView/SkeletonView";
 import PageError from "components/PageError/PageError";
-import { ROUTES } from "constants/routes";
-import { ERROR_MESSAGES } from "constants/messages";
+import { ROUTES, ERROR_MESSAGES, INVENTORY_STATUS } from "constants";
 import inventoryService from "services/inventoryService";
-import { INVENTORY_STATUS } from "constants/inventory";
+import { DetailValue, StatusTag } from "components/DetailDisplay/";
+import "styles/InventoryDetail.scss";
 
 class InventoryItemPage extends QueryPageBase {
    constructor(props) {
@@ -23,66 +21,62 @@ class InventoryItemPage extends QueryPageBase {
    setData = (item) => ({ item });
 
    render() {
-      if (this.state.isLoading)
-         return <SkeletonView variant="inventory-detail" />;
+      const { isLoading, item, apiError } = this.state;
 
-      if (!this.state.item) return this.renderError();
+      if (!isLoading && !item) return this.renderError();
 
-      const {
-         item: {
-            id,
-            description,
-            category,
-            itemName,
-            warehouseName,
-            quantity,
-            status,
-         },
-         apiError,
-      } = this.state;
+      const isOutOfStock = item?.status === INVENTORY_STATUS.OUT_OF_STOCK;
 
-      const isOutOfStock = status === INVENTORY_STATUS.OUT_OF_STOCK;
+      const detailValueProps = { isLoading, classPrefix: "inventory-detail" };
 
       return (
          <>
             <PageHeadline
-               title={itemName}
+               title={item?.itemName}
                onBack={this.handleBack}
-               editRoute={ROUTES.INVENTORY.EDIT(id)}
+               editRoute={item ? ROUTES.INVENTORY.EDIT(item.id) : null}
+               isLoading={isLoading}
             />
             <PageError apiError={apiError} />
-            <div className="item-details__block">
-               <div className="item-details__highlights">
-                  <div className="item-details__field">
-                     <h4 className="item-details__label">ITEM DESCRIPTION:</h4>
-                     <p className="item-details__value">{description}</p>
+            <div className="inventory-detail">
+               <div className="inventory-detail__col">
+                  <div>
+                     <DetailValue
+                        label="ITEM DESCRIPTION:"
+                        value={item?.description}
+                        {...detailValueProps}
+                        shimmerWidth="100%"
+                     />
                   </div>
-                  <div className="item-details__field">
-                     <h4 className="item-details__label">CATEGORY:</h4>
-                     <p className="item-details__value">{category}</p>
-                  </div>
+
+                  <DetailValue
+                     label="CATEGORY:"
+                     value={item?.category}
+                     {...detailValueProps}
+                     shimmerWidth="40%"
+                  />
                </div>
-               <div className="item-details__more-info">
-                  <div className="item-details__status-qty">
-                     <div className="item-details__field">
-                        <h4 className="item-details__label">STATUS:</h4>
-                        <span
-                           className={`item-details__status-tag item-details__status-tag--${
-                              isOutOfStock ? "out-stock" : "in-stock"
-                           }`}
-                        >
-                           {status}
-                        </span>
-                     </div>
-                     <div className="item-details__field">
-                        <h4 className="item-details__label">QUANTITY:</h4>
-                        <p className="item-details__value">{quantity}</p>
-                     </div>
+               <div className="inventory-detail__col inventory-detail__col--border">
+                  <div className="inventory-detail__row">
+                     <StatusTag
+                        label="STATUS:"
+                        status={item?.status}
+                        isLoading={isLoading}
+                        isOutOfStock={isOutOfStock}
+                     />
+                     <DetailValue
+                        label="QUANTITY:"
+                        value={item?.quantity}
+                        {...detailValueProps}
+                        shimmerWidth="75%"
+                     />
                   </div>
-                  <div className="item-details__field">
-                     <h4 className="item-details__label">WAREHOUSE:</h4>
-                     <p className="item-details__value">{warehouseName}</p>
-                  </div>
+                  <DetailValue
+                     label="WAREHOUSE:"
+                     value={item?.warehouseName}
+                     {...detailValueProps}
+                     shimmerWidth="35%"
+                  />
                </div>
             </div>
          </>

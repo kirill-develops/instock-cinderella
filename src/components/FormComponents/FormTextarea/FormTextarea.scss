@@ -1,0 +1,18 @@
+@use "styles/partials/" as *;
+
+.form-textarea {
+   &__label {
+      @include font-labels-links-buttons;
+   }
+
+   &__field {
+      @include input-field;
+      min-height: 8rem;
+      padding-block: 1rem;
+      resize: vertical;
+
+      @include tablet {
+         height: 8rem;
+      }
+   }
+}

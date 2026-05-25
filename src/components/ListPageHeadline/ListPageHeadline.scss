@@ -41,10 +41,14 @@
    }
 
    &__search {
-      @include form;
+      @include input-field;
       @include font-labels-links-buttons;
       width: 100%;
       padding-right: 2.25rem;
+
+      &--disabled {
+         @include action-disabled;
+      }
    }
 
    &__search-icon {
@@ -73,5 +77,9 @@
       text-align: center;
       color: $color-white;
       white-space: nowrap;
+
+      &--disabled {
+         @include action-disabled;
+      }
    }
 }

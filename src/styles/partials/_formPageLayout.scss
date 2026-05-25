@@ -72,5 +72,9 @@
       &-add {
          @include cta-text;
       }
+
+      &--disabled {
+         @include action-disabled;
+      }
    }
 }

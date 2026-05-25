@@ -1,4 +1,4 @@
-import FormError from "../FormError/FormError";
+import { FormError } from "../";
 import "./FormField.scss";
 
 const FormField = ({
@@ -9,35 +9,49 @@ const FormField = ({
    onChange,
    isValid,
    errorMessage,
+   isLoading,
+   isSubmitting,
    ...rest
-}) => (
-   <div className="form-field">
-      <label
-         className="form-field__input-label"
-         htmlFor={name}
-      >
-         {label}
-      </label>
-      <input
-         id={name}
-         type={type}
-         name={name}
-         autoComplete="off"
-         value={value}
-         onChange={onChange}
-         aria-invalid={isValid === false}
-         aria-describedby={isValid === false ? `${name}-error` : undefined}
-         className={`form-field__field${isValid === false ? " form-field__field--error" : ""}`}
-         {...rest}
-      />
-      {isValid === false && (
-         <FormError
+}) => {
+   const fieldClassName = [
+      "form-field__field",
+      isValid === false ? "form-field__field--error" : "",
+      isLoading ? "form-field__field--loading" : "",
+   ]
+      .filter(Boolean)
+      .join(" ");
+
+   return (
+      <div className="form-field">
+         <label
+            className="form-field__input-label"
+            htmlFor={name}
+         >
+            {label}
+         </label>
+         <input
+            id={name}
+            type={type}
             name={name}
-            isValid={isValid}
-            errorMessage={errorMessage}
+            autoComplete="off"
+            value={value ?? ""}
+            onChange={onChange}
+            disabled={isLoading || isSubmitting}
+            placeholder={isLoading ? "Loading..." : undefined}
+            aria-invalid={isValid === false}
+            aria-describedby={isValid === false ? `${name}-error` : undefined}
+            className={fieldClassName}
+            {...rest}
          />
-      )}
-   </div>
-);
+         {isValid === false && (
+            <FormError
+               name={name}
+               isValid={isValid}
+               errorMessage={errorMessage}
+            />
+         )}
+      </div>
+   );
+};
 
 export default FormField;

@@ -1,5 +1,5 @@
 import axios from "axios";
-import { API } from "constants/api";
+import { API } from "constants";
 
 const getBaseUrl = () => {
    const baseUrl =

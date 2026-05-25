@@ -12,7 +12,7 @@ import InventoryList from "Pages/inventory/InventoryList";
 import Footer from "components/Footer/Footer";
 import "styles/App.scss";
 import PageLayout from "components/PageLayout/PageLayout";
-import { ROUTES } from "constants/routes";
+import { ROUTES } from "constants";
 
 const App = () => {
    return (

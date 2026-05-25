@@ -1,6 +1,6 @@
 import { getRequestErrorMessage } from "utils/requestUtils";
 import QueryPageBase from "./QueryPageBase";
-import { ERROR_MESSAGES } from "constants/messages";
+import { ERROR_MESSAGES } from "constants";
 
 class ListPageBase extends QueryPageBase {
    constructor(props) {

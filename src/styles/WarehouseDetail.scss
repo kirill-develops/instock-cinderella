@@ -1,0 +1,60 @@
+@use "styles/partials" as *;
+
+// ─── Warehouse Page (single warehouse detail) ─────────────────────────────────
+.warehouse-page {
+   @include padding-horizontal-inner;
+   padding-block: $mobile-outer-padding;
+   display: flex;
+   flex-direction: column;
+   gap: $mobile-outer-padding;
+   background-color: $color-white;
+   max-width: 60rem;
+
+   @include tablet {
+      flex-direction: row;
+      align-items: flex-start;
+      justify-content: flex-start;
+
+      > .warehouse-page__col {
+         flex-grow: 2;
+      }
+   }
+
+   &__col {
+      display: flex;
+      flex-direction: column;
+      flex-shrink: 0;
+   }
+
+   &__group {
+      display: flex;
+      flex-direction: row;
+      justify-content: space-between;
+      gap: $mobile-outer-padding;
+      flex-grow: 3;
+      flex-shrink: 0;
+
+      @include tablet {
+         @include divider-left;
+         padding-left: $desktop-inner-padding;
+         justify-content: flex-start;
+         gap: clamp($mobile-outer-padding, 10vw, 7rem);
+      }
+   }
+
+   &__value {
+      @include font-body-sml;
+
+      &--shimmer {
+         @include shimmer-field(65%);
+         display: block;
+         height: 1em;
+      }
+
+      &--break {
+         @include tablet {
+            display: block;
+         }
+      }
+   }
+}

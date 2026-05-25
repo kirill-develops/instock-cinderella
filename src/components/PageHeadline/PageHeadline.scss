@@ -18,12 +18,27 @@
       overflow: hidden;
       text-overflow: ellipsis;
       white-space: nowrap;
+
+      span {
+         display: inline;
+         vertical-align: baseline;
+      }
+
+      &--loading {
+         @include loading-text-light;
+         pointer-events: none;
+         user-select: none;
+      }
    }
 
    &__edit-btn {
       @include primary-cta-default;
       width: auto;
       flex-shrink: 0;
+
+      &--disabled {
+         @include action-disabled;
+      }
    }
 
    &__edit-icon {

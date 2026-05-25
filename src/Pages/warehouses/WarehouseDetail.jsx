@@ -7,12 +7,11 @@ import ListPageBase from "lib/ListPageBase";
 import PageHeadline from "components/PageHeadline/PageHeadline";
 import PageError from "components/PageError/PageError";
 import Table from "components/Table/Table";
-import { WAREHOUSE_INVENTORY_HEADERS } from "constants/warehouse";
-import { ROUTES } from "constants/routes";
-import SkeletonView from "components/SkeletonView/SkeletonView";
-import { ERROR_MESSAGES } from "constants/messages";
+import { DetailAddress, DetailValue } from "components/DetailDisplay";
+import { WAREHOUSE_INVENTORY_HEADERS, ROUTES } from "constants";
+import { ERROR_MESSAGES } from "constants";
 import warehouseService from "services/warehouseService";
-import "styles/Pages.scss";
+import "styles/WarehouseDetail.scss";
 
 class WarehousePage extends ListPageBase {
    constructor(props) {
@@ -36,54 +35,71 @@ class WarehousePage extends ListPageBase {
    performDelete = (id) => warehouseService.delete(id);
 
    render() {
-      if (this.state.isLoading)
-         return <SkeletonView variant="warehouse-detail" />;
+      const {
+         isLoading,
+         warehouse,
+         apiError,
+         sortConfig,
+         toDeleteId,
+         toDeleteName,
+      } = this.state;
 
-      if (!this.state.warehouse) return this.renderError();
+      if (!isLoading && !warehouse) return this.renderError();
 
-      const { apiError, sortConfig, warehouse, toDeleteId, toDeleteName } =
-         this.state;
+      const detailValueProps = { isLoading, classPrefix: "warehouse-page" };
 
       return (
          <>
             <PageHeadline
-               title={warehouse.name}
+               title={warehouse?.name}
                onBack={this.handleBack}
-               editRoute={ROUTES.WAREHOUSES.EDIT(warehouse.id)}
+               editRoute={
+                  warehouse ? ROUTES.WAREHOUSES.EDIT(warehouse.id) : null
+               }
+               isLoading={isLoading}
             />
             <PageError apiError={apiError} />
-            <div className="warehouse-page__info">
+            <div className="warehouse-page">
                <div className="warehouse-page__col">
-                  <h4 className="warehouse-page__label">WAREHOUSE ADDRESS:</h4>
-                  <p className="warehouse-page__value">
-                     {`${warehouse.address}, `}
-                     <span className="warehouse-page__value--break">{`${warehouse.city}, ${warehouse.country}`}</span>
-                  </p>
+                  <DetailAddress
+                     label="WAREHOUSE ADDRESS:"
+                     warehouse={warehouse}
+                     isLoading={isLoading}
+                  />
                </div>
                <div className="warehouse-page__group">
                   <div className="warehouse-page__col">
-                     <h4 className="warehouse-page__label">CONTACT NAME:</h4>
-                     <p className="warehouse-page__value">
-                        {warehouse.contact.name}
-                     </p>
-                     <p className="warehouse-page__value">
-                        {warehouse.contact.position}
-                     </p>
+                     <DetailValue
+                        label="CONTACT NAME:"
+                        value={warehouse?.contact?.name}
+                        {...detailValueProps}
+                        shimmerWidth="55%"
+                     />
+                     <DetailValue
+                        value={warehouse?.contact?.position}
+                        {...detailValueProps}
+                        shimmerWidth="40%"
+                        stacked
+                     />
                   </div>
                   <div className="warehouse-page__col">
-                     <h4 className="warehouse-page__label">
-                        CONTACT INFORMATION:
-                     </h4>
-                     <p className="warehouse-page__value">
-                        {warehouse.contact.phone}
-                     </p>
-                     <p className="warehouse-page__value">
-                        {warehouse.contact.email}
-                     </p>
+                     <DetailValue
+                        label="CONTACT INFORMATION:"
+                        value={warehouse?.contact?.phone}
+                        {...detailValueProps}
+                        shimmerWidth="60%"
+                     />
+                     <DetailValue
+                        value={warehouse?.contact?.email}
+                        {...detailValueProps}
+                        shimmerWidth="70%"
+                        stacked
+                     />
                   </div>
                </div>
             </div>
             <Table
+               isLoading={isLoading}
                headers={
                   <TableHeaders
                      headers={WAREHOUSE_INVENTORY_HEADERS}
@@ -91,14 +107,7 @@ class WarehousePage extends ListPageBase {
                      sortConfig={sortConfig}
                   />
                }
-               skeleton={
-                  <SkeletonTable
-                     rows={6}
-                     columns={5}
-                     flexWeights={[1, 1, 1, 1, 0.5]}
-                  />
-               }
-               rows={warehouse.inventory.map((item) => (
+               rows={warehouse?.inventory.map((item) => (
                   <InventoryListItem
                      key={item.id}
                      itemObj={item}
@@ -106,6 +115,13 @@ class WarehousePage extends ListPageBase {
                      isWarehouseView
                   />
                ))}
+               skeleton={
+                  <SkeletonTable
+                     rows={6}
+                     columns={5}
+                     flexWeights={[1, 1, 1, 1, 0.5]}
+                  />
+               }
             />
             <DeleteModal
                toDeleteId={toDeleteId}
